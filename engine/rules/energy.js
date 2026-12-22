@@ -118,9 +118,36 @@
     return today - start;
   }
 
+  // Paket A LE1: Hinweis „zu wenig Energie“ ab zwei von vier Zeichen, ohne Aktion (Regel 3, Praxisregel lowEnergySigns).
+  // Die Zeichen kommen aus denselben Regeln wie an anderer Stelle (Regel 8): fastLoss, Ampel aus dem Check, Re-Test, S4.
+  const LOW_CHECK_DAYS = 3;
+  const LOW_SIGN_TEXT = { fast: 'Gewicht sinkt schnell', check: 'mehrere Tage mit Gelb oder Rot im Check', strength: 'Testsätze schwächer', reds: 'Warnzeichen angegeben' };
+  function lowEnergySigns(ctx, input) {
+    const out = [], le = (input && input.lowEnergy) || {};
+    if (ctx && fastLoss(ctx.trend, ctx.trendPrev)) out.push('fast');
+    if (Number.isFinite(le.badDays) && le.badDays >= LOW_CHECK_DAYS) out.push('check');
+    if (le.strengthDrop === true) out.push('strength');
+    if (((ctx && ctx.safety && ctx.safety.reasons) || []).some((x) => x && x.id === 'S4')) out.push('reds');
+    return out;
+  }
+  function lowEnergyRec(ctx, input) {
+    if (!ctx) return null;
+    const signs = lowEnergySigns(ctx, input);
+    if (signs.length < 2) return null;
+    if (protectedView(ctx)) {
+      return rec('LE1', 'health', 85, { text: 'Lass das ärztlich abklären.', reason: 'Mehrere deiner Angaben passen zusammen. Das ist keine Diagnose.', sources: [], evidence: 'C', kind: 'Erfahrungswert', needsDeficit: false });
+    }
+    return rec('LE1', 'health', 85, {
+      text: 'Mehrere Zeichen können auf zu wenig Energie hindeuten. Lass das ärztlich abklären. Zeichen: ' + signs.map((k) => LOW_SIGN_TEXT[k]).join(', ') + '.',
+      reason: 'Die App achtet auf vier Zeichen: schnelle Gewichtsabnahme, mehrere Tage mit Gelb oder Rot im Check, schwächere Testsätze und angegebene Warnzeichen. Ab zwei Zeichen erscheint dieser Hinweis. Das ist keine Diagnose.',
+      sources: ['mountjoy2023'], evidence: 'C', kind: 'Erfahrungswert', needsDeficit: false,
+    });
+  }
+
   function evaluate(ctx, input, dateIso) {
-    if (!ctx || !ctx.energy) return [];
-    const recs = [];
+    const le1 = lowEnergyRec(ctx, input);
+    if (!ctx || !ctx.energy) return le1 ? [le1] : [];
+    const recs = le1 ? [le1] : [];
     const wl = input && input.nutrition && input.nutrition.weightLoss;
     const goal = input && input.setupProfile && input.setupProfile.goal;
     // Trend über 2 Wochen (progress.weightTrend 14). Schwellen auf dem auf 0,1 gerundeten Wert, der auch angezeigt wird.
@@ -272,6 +299,34 @@
         action: { type: 'bmrMethod', method: e.bandMethod, offset: e.altOffset },
       }));
     }
+    // Paket B DP1/DP2: Ziel nach Wochenplan. Nur außerhalb der Schutzgruppen und mit bekanntem Alter (dayPlan ist sonst null, Regel 2).
+    // Schwellen auf den angezeigten, auf 10 gerundeten Werten (Regel 9). Nur Vorschlag mit Übernehmen (Regel 3).
+    const dp = e.dayPlan;
+    if (dp && !dp.on) {
+      const r10 = (x) => Math.round(x / 10) * 10;
+      const de = (x) => r10(x).toLocaleString('de-DE');
+      const fixedR = r10(dp.fixedTarget), planR = r10(dp.planTarget), weekR = r10(dp.weekTarget);
+      const dis = input && input.nutrition && input.nutrition.dismissed && input.nutrition.dismissed.DP1;
+      const hidden = dis && dayNumber(dateIso) - dayNumber(dis) < DAYPLAN_DISMISS_DAYS;
+      if (Math.abs(planR - fixedR) >= DAYPLAN_MIN_DIFF && !hidden) {
+        const items = (dp.items || []).map((x) => `${KIND_DE[x.kind] || 'Ausdauer'} ${x.minutes} Minuten`);
+        const week = Math.abs(weekR - fixedR) >= 50 ? ` Im Wochenmittel etwa ${de(dp.weekTarget)} statt ${de(dp.fixedTarget)} kcal.` : '';
+        recs.push(rec('DP1', 'body', 6, {
+          text: `Heute ${items.length ? items.join(' und ') : 'ohne Einheit'}: Dein Ziel kann heute bei etwa ${de(dp.planTarget)} statt ${de(dp.fixedTarget)} kcal liegen. Soll dein Ziel dem Wochenplan folgen?${week}`,
+          reason: 'Der Bedarf schwankt mit dem Training von Tag zu Tag. Die App rechnet ihn aus Alltag und den Einheiten von heute. Das ist eine Schätzung.',
+          sources: ['costello2024', 'herrmann2024'], evidence: 'B', kind: 'Empfehlung', needsDeficit: false,
+          action: { type: 'dayPlan', on: true },
+        }));
+      }
+      const deficitR = e.mode === 'deficit' ? r10(e.deficit) : 0;
+      if (e.mode !== 'surplus' && r10(dp.need) - r10(e.target) > deficitR + DAYPLAN_MIN_DIFF) {
+        recs.push(rec('DP2', 'health', 70, {
+          text: DP2_TEXT,
+          reason: 'Zu wenig Energie über längere Zeit kann Leistung und Erholung beeinträchtigen. Der Bedarf ist eine Schätzung aus Alltag und Training.',
+          sources: ['mountjoy2023', 'costello2024'], evidence: 'B', kind: 'Hinweis', needsDeficit: false,
+        }));
+      }
+    }
     // S1i F2: nächster Schritt des Übergangs. Gleiche Schutzregel wie F1.
     if (e.bridgeDue && Number.isFinite(e.bridgeTarget) && !protectedView(ctx)) {
       const r10 = (x) => (Math.round(x / 10) * 10).toLocaleString('de-DE');
@@ -285,9 +340,12 @@
     return recs;
   }
 
+  const DAYPLAN_MIN_DIFF = 250, DAYPLAN_DISMISS_DAYS = 14;
+  const DP2_TEXT = 'Dein Ziel liegt heute deutlich unter deinem geschätzten Bedarf. Das kann die Leistung und die Erholung bremsen.';
+  const KIND_DE = Object.freeze({ rad: 'Rad', lauf: 'Laufen', schwimmen: 'Schwimmen', ausdauer: 'Ausdauer', kraft: 'Krafttraining' });
   const BRIDGE_REASON = `Der Unterschied zur neuen Formel ist groß. Deshalb stellt die App in Schritten von höchstens ${energyDomain.BRIDGE_STEP_KCAL} kcal Grundumsatz um, frühestens alle ${energyDomain.BRIDGE_DAYS} Tage, und nur, wenn du den Vorschlag übernimmst.`;
   const FORMULA_DE = Object.freeze({ faoWho: 'FAO/WHO', tenHaaf: 'Ten Haaf', harrisBenedict: 'Harris-Benedict', cunningham: 'Cunningham' });
   const FORMULA_SRC = Object.freeze({ faoWho: 'faoWho1985', tenHaaf: 'tenHaaf2014', harrisBenedict: 'istG', cunningham: 'cunningham1980' });
 
-  return { FORMULA_DE, BRIDGE_REASON, evaluate, protectedGroup, protectedView, pregnancyGroup, ageKnown, maintainKcal, MAINTAIN_MAX, fastLoss, fastWindow, FAST_MIN_PER_WEEK, FAST_WINDOW_DAYS, FAST_WINDOWS, fastReason, gainKcal };
+  return { DAYPLAN_MIN_DIFF, DAYPLAN_DISMISS_DAYS, DP2_TEXT, KIND_DE, FORMULA_DE, BRIDGE_REASON, evaluate, lowEnergySigns, lowEnergyRec, LOW_CHECK_DAYS, protectedGroup, protectedView, pregnancyGroup, ageKnown, maintainKcal, MAINTAIN_MAX, fastLoss, fastWindow, FAST_MIN_PER_WEEK, FAST_WINDOW_DAYS, FAST_WINDOWS, fastReason, gainKcal };
 });

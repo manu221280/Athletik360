@@ -53,7 +53,8 @@
         const a = activeKcal(s, o.bmrKcalPerDay);
         if (a === null) missing = true; else kcal += a;
       }
-      const ev = missing ? null : evDay({ targetKcal: o.targetKcal, exerciseKcal: kcal, ffmKg: o.ffmKg });
+      const t = typeof o.targetFor === 'function' ? o.targetFor(iso) : o.targetKcal;
+      const ev = missing ? null : evDay({ targetKcal: t, exerciseKcal: kcal, ffmKg: o.ffmKg });
       return { iso, ev, missing };
     });
   }

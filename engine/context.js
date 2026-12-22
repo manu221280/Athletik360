@@ -11,6 +11,7 @@
   const workouts = need({ name: 'workouts', path: '../domain/workouts.js' });
   const load = need({ name: 'load', path: '../domain/load.js' });
   const regeneration = need({ name: 'regeneration', path: '../domain/regeneration.js' });
+  const dayneed = need({ name: 'dayneed', path: '../domain/dayneed.js' });
   const safety = need({ name: 'safety', path: './safety.js' });
   const energyRules = need({ name: 'energyRules', path: './rules/energy.js' });
   const resolver = need({ name: 'resolver', path: './resolver.js' });
@@ -91,13 +92,27 @@
     // P6c: angenommener Vorschlag bei schneller Abnahme ohne Defizit. Wirkt nur ohne Defizit, mit demselben
     // Abnahmewunsch (since) und außerhalb der Schutzgruppen (dieselbe Funktion wie die Regeln, Regel 8).
     const maintainAdd = mode === 'maintain' ? energyRules.maintainKcal(input, safe) : 0;
-    const gainAdd = mode === 'surplus' ? energyRules.gainKcal(nutrition.gain, tdee) : { kcal: 0, capped: false, stored: 0 };
-    const base = mode === 'maintain' ? tdee + maintainAdd : mode === 'deficit' ? tdee - deficit : mode === 'surplus' ? tdee * 1.10 + gainAdd.kcal : tdee;
-    const target = base + safe.extraKcal;
+    // Paket B: Ziel nach Wochenplan. Tagesbedarf statt 28-Tage-Zuschlag, Grenzen mit dem Wochenbedarf.
+    // Nicht für Schutzgruppen und bei unbekanntem Alter (Regel 2): dort rechnet alles wie ohne Modus.
+    const dpAllowed = !energyRules.protectedGroup(safe) && ctx.ageKnown;
+    const dpIn = { bmrKcal, pal: b.pal, kg, dateIso, todayIso: dateIso, sessions, enduranceWeek: input.enduranceWeek || [], plans: input.plans || [] };
+    const dn = dpAllowed ? dayneed.dayNeed(dpIn) : null;
+    const wNeed = dpAllowed ? dayneed.weekNeed(dpIn) : null;
+    const dpOn = dpAllowed && !!(nutrition.dayPlan && nutrition.dayPlan.on === true);
+    const targetFor = (need, cap) => {
+      const g = mode === 'surplus' ? energyRules.gainKcal(nutrition.gain, cap) : { kcal: 0, capped: false, stored: 0 };
+      const base = mode === 'maintain' ? need + maintainAdd : mode === 'deficit' ? need - deficit : mode === 'surplus' ? need * 1.10 + g.kcal : need;
+      return { target: base + safe.extraKcal, gain: g };
+    };
+    const fixed = targetFor(tdee, tdee);
+    const plan = dpAllowed ? targetFor(dn.kcal, wNeed) : null;
+    const gainAdd = dpOn ? plan.gain : fixed.gain;
+    const target = dpOn ? plan.target : fixed.target;
 
     ctx.energy = {
-      bmr: bmrKcal, bmrFormula: bm.kcal, bmrOffset, method: bm.method, storedMethod, bandMethod, altTarget: null, altOffset: 0, bridgeDue: false, bridgeOffset: null, bridgeTarget: null, pal: b.pal, palBonus: bonus, palBonusKcal: bonusKcal, bonusChange: null, palBonusLegacy: palD.legacyBonus, palBonusLegacyKcal: r50(bmrKcal * palD.legacyBonus), tdee, mode, deficit,
+      bmr: bmrKcal, bmrFormula: bm.kcal, bmrOffset, method: bm.method, storedMethod, bandMethod, altTarget: null, altOffset: 0, bridgeDue: false, bridgeOffset: null, bridgeTarget: null, pal: b.pal, palBonus: bonus, palBonusKcal: bonusKcal, bonusChange: null, palBonusLegacy: palD.legacyBonus, palBonusLegacyKcal: r50(bmrKcal * palD.legacyBonus), tdee: dpOn ? wNeed : tdee, mode, deficit,
       surplusRange: mode === 'surplus' ? [1.1, 1.2] : null,
+      dayPlan: dpAllowed ? { on: dpOn, need: dn.kcal, alltag: dn.alltag, items: dn.items, weekNeed: wNeed, fixedTarget: fixed.target, planTarget: plan.target, weekTarget: targetFor(wNeed, wNeed).target } : null,
       bodyFatPct: bm.method === 'cunningham' ? bf.pct : null,
       ffmKg: bm.method === 'cunningham' ? ffmKg : null,
       extraKcal: safe.extraKcal, maintainKcal: maintainAdd, gainKcal: gainAdd.kcal, gainCapped: gainAdd.capped, target, kind: 'Startwert (Schätzung)',
@@ -112,6 +127,8 @@
     const s4 = (safe.reasons || []).some((r) => r && r.id === 'S4');
     if (!noEv && !s4) {
       const evIn = { targetKcal: target, ffmKg, sessions, todayIso: dateIso, bmrKcalPerDay: bmrKcal, sex: b.sex };
+      // Paket B: im Modus gilt je Tag das Tagesziel des Plans.
+      if (dpOn) evIn.targetFor = (iso) => targetFor(dayneed.dayNeed(Object.assign({}, dpIn, { dateIso: iso })).kcal, wNeed).target;
       const wk = fin(ffmKg) && ffmKg > 0 ? regeneration.evWeek(evIn) : null;
       ctx.ev = wk
         ? { value: wk.value, sex: b.sex, lowHint: regeneration.evLowHint(evIn), band: regeneration.evBand(wk.value, b.sex), missingReason: false }
@@ -120,9 +137,30 @@
     const protein = macros.protein(kg, { pregnant: safe.pregnant === true, lactating: safe.lactating === true, checkupLife: safe.checkupLife === true });
     const fatMinG = macros.fatMin(target);
     const pl = planned && typeof planned === 'object' ? planned : null;
-    const dt = load.dayType(sessions, dateIso, pl ? { minutes: pl.minutes, strengthOnly: pl.strengthOnly === true } : null);
-    ctx.day = Object.assign({}, dt, { planName: pl && typeof pl.name === 'string' && pl.name ? pl.name : null, sessions: load.todaySessions(sessions, dateIso) });
-    const carbs = macros.carbs(kg, dt.type, target - protein.min * 4 - fatMinG * 9);
+    // Paket B: geplante Ausdauer aus dem Wochenplan zählt für den Tagestyp, nur mit Anstrengung über 4 (load.isLowEffort).
+    // Nicht in Schutzgruppen und bei unbekanntem Alter (dpAllowed, Regel 2): Keine gefundene Quelle nennt dort
+    // Kohlenhydratmengen bei viel Ausdauer (Praxisregel protectedPlannedCarbs, Entscheidung 22.12.).
+    const planIn = { enduranceWeek: input.enduranceWeek || [], plans: input.plans || [], sessions, todayIso: dateIso };
+    const enduMin = (items) => items.filter((x) => x.kind !== 'kraft' && x.srpe > 4).reduce((a, x) => a + x.minutes, 0);
+    // Eine gemeinsame Planquelle für heute und morgen: in Schutzgruppen und bei unbekanntem Alter leer (Regel 8).
+    const plannedDay = (iso) => (dpAllowed ? dayneed.plannedFor(iso, planIn) : []);
+    const todayEndu = enduMin(plannedDay(dateIso));
+    const plMin = (pl && Number.isFinite(pl.minutes) ? pl.minutes : 0) + todayEndu;
+    const plIn = pl || todayEndu ? { minutes: plMin, strengthOnly: todayEndu > 0 ? false : pl.strengthOnly === true } : null;
+    // Prüfer Paket B: Ist heute schon etwas eingetragen, zählen die noch offenen geplanten Einheiten wie im Tagesbedarf (Regel 8).
+    const loggedToday = load.todaySessions(sessions, dateIso).length > 0;
+    const rest = loggedToday ? plannedDay(dateIso).filter((x) => x.kind !== 'kraft' && x.srpe > 4).map((x, k) => ({ id: 'plan' + k, type: 'cardio', date: dateIso, duration: x.minutes, srpe: x.srpe })) : [];
+    const dt = load.dayType(rest.length ? sessions.concat(rest) : sessions, dateIso, plIn);
+    // Morgen: Tagestyp aus dem Plan (Kraftpläne mit festen Tagen und Wochenplan). Ohne Plan mit Tagen null.
+    const tmr = dayneed.shiftDay(dateIso, 1);
+    const tItems = plannedDay(tmr);
+    const hasDays = dpAllowed && (planIn.enduranceWeek.length > 0 || planIn.plans.some((p) => p && Array.isArray(p.days) && p.days.length && p.archived !== true));
+    const tMin = tItems.reduce((a, x) => a + (x.kind === 'kraft' || x.srpe > 4 ? x.minutes : 0), 0);
+    const tomorrowType = !hasDays ? null : load.dayType([], tmr, tMin >= 10 ? { minutes: tMin, strengthOnly: enduMin(tItems) === 0 } : null).type;
+    // Vortag eines langen Tages: Spanne des Typs „long“, nur außerhalb der Schutzgruppen und mit bekanntem Alter (Regel 2).
+    const dayBefore = dpAllowed && (dt.type === 'rest' || dt.type === 'normal') && (tomorrowType === 'long' || tomorrowType === 'veryLong');
+    ctx.day = Object.assign({}, dt, { planName: pl && typeof pl.name === 'string' && pl.name ? pl.name : null, sessions: load.todaySessions(sessions, dateIso), tomorrowType, carbDayBefore: dayBefore });
+    const carbs = macros.carbs(kg, dayBefore ? 'long' : dt.type, target - protein.min * 4 - fatMinG * 9);
     ctx.macros = { protein, fatMinG, carbs };
     // Zielwert mit der Formel des Altersbands, nur für den Formelvorschlag F1 (Cunningham bleibt unberührt).
     // S1h: Vorschlag nur, wenn die gespeicherte Formel für jedes mögliche Alter (jüngst- und höchstmöglich) außerhalb

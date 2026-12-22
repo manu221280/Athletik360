@@ -70,7 +70,7 @@
     return out;
   }
 
-  // Ab LONG_MIN Minuten gilt ein Tag als lang (auch Schwelle für den Satz „Heute viel Ausdauer“, Regel 8).
+  // Ab LONG_MIN Minuten gilt ein Tag als lang (auch Schwelle für den Satz „Bei viel Ausdauer über die Woche“, Regel 8).
   const LONG_MIN = 120;
   const typeOf = (min) => (min >= 180 ? 'veryLong' : min >= LONG_MIN ? 'long' : min >= 10 ? 'normal' : 'rest');
 

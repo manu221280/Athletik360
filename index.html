@@ -153,6 +153,7 @@
 /* Mobil-Fokus: geführter Einstieg und störungsfreier Satzmodus */
 #home{display:flex;flex-direction:column}#home[hidden]{display:none}
 .program-picker h2{margin-bottom:8px}.program-picker .grid button{min-height:56px;font-weight:700}
+.ampel{display:flex;align-items:center;gap:8px}.ampel-dot{width:12px;height:12px;border-radius:50%;background:#9aa;flex:none}.ampel-gruen .ampel-dot{background:#2e7d32}.ampel-gelb .ampel-dot{background:#f9a825}.ampel-rot .ampel-dot{background:#c62828}
 .precheck-wrap{padding:0;overflow:hidden}.precheck-wrap>summary{cursor:pointer;font-weight:700;padding:15px 17px;list-style:none}
 .precheck-wrap>summary::-webkit-details-marker{display:none}
 
@@ -246,6 +247,7 @@
 .main-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.main-two button,.main-second{min-height:48px;border-radius:14px}
 .notice{background:#0f201b;border:1px solid #3d6a5c;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
 #seasonLine{overflow-wrap:anywhere;margin:0 0 12px}#seasonLine p{margin:0}#seasonLine p+p{margin-top:6px}
+.nutri-state.warn{background:#3a2a12;border:1px solid #7a5a22;border-radius:12px;padding:8px 10px;color:#f3d39a}
 .notice-warn{background:#3a2a12;border-color:#7a5a22;color:#f3d39a}
 .notice-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.notice-actions button{min-height:44px;border-radius:12px;background:transparent;color:inherit;border:1px solid currentColor;font-weight:700}
 .week-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
@@ -306,14 +308,16 @@ body.consent-locked>*:not(#consentGate):not(#testBanner){display:none!important}
 
 .review-dialog{border:1px solid #5d9877;border-radius:20px;background:#10251d;color:#e9f5eb;width:min(520px,calc(100% - 22px));max-height:90dvh;overflow-y:auto;padding:0;box-shadow:0 22px 90px #000b}#reviewBody{padding:18px 18px 22px}.review-dialog h3{margin:16px 0 6px}.review-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.review-opts button{min-height:48px}.review-q p{margin:10px 0 6px}.set-choice.set-wide{flex:1 1 132px;min-width:128px;overflow-wrap:anywhere}.next-hint{font-weight:600;margin:6px 0}.test-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.test-answers button,.test-stop{min-height:48px}.test-question{margin:10px 0}.test-guide p{margin:4px 0}
 #statsCard .stats-switch{display:flex;gap:8px;margin:8px 0}#statsCard .stats-switch button{flex:1 1 0;min-width:0;min-height:44px}#statsCard .stat-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}#statsCard .stat-note{color:var(--mute);font-size:.85em}.stat-row small{color:var(--mute);white-space:nowrap}
-</style><script src="build.js?v=2026-12-21-s1p"></script><script src="storage-v2.js?v=2026-12-21-s1p"></script><script>/* Testversion: Stimmt die Speicherdatei nicht, nichts speichern und neu laden. */if(self.A360_BUILD&&self.A360_BUILD.channel==='test'&&!(typeof StorageV2!=='undefined'&&StorageV2.DB_NAME==='athletik360_test_v2')){self.A360_HALT=true;try{for(const k of Object.keys(StorageV2))StorageV2[k]=()=>Promise.reject(new Error('Testversion angehalten'))}catch(e){}document.addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.id='testHalt';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2000;background:#0c1413;color:#fff;padding:40px 20px;font:16px system-ui;text-align:center';d.textContent='Die Testversion wird gerade aktualisiert. Es wurde nichts gespeichert. Bitte lade die Seite gleich neu.';document.body.appendChild(d)});if(navigator.serviceWorker){navigator.serviceWorker.register('./sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload())}}</script><script>if(self.A360_BUILD&&self.A360_BUILD.channel==='test'){document.title='TEST · '+document.title;document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.id='testBanner';b.textContent='TESTVERSION';b.setAttribute('role','status');b.style.cssText='position:sticky;top:0;z-index:3000;background:#b3261e;color:#fff;text-align:center;font-weight:700;padding:6px 8px;letter-spacing:.08em';document.body.prepend(b)})}</script><script src="sources.js?v=2026-12-21-s1p"></script><script src="domain/energy.js?v=2026-12-21-s1p"></script><script src="domain/trend.js?v=2026-12-21-s1p"></script><script src="domain/macros.js?v=2026-12-21-s1p"></script><script src="domain/gymrun.js?v=2026-12-21-s1p"></script><script src="domain/body.js?v=2026-12-21-s1p"></script><script src="domain/training.js?v=2026-12-21-s1p"></script><script src="domain/muscles.js?v=2026-12-21-s1p"></script><script src="domain/swap.js?v=2026-12-21-s1p"></script><script src="domain/sportblock.js?v=2026-12-21-s1p"></script><script src="domain/workouts.js?v=2026-12-21-s1p"></script><script src="domain/progress.js?v=2026-12-21-s1p"></script><script src="domain/load.js?v=2026-12-21-s1p"></script><script src="domain/season.js?v=2026-12-21-s1p"></script><script src="domain/regeneration.js?v=2026-12-21-s1p"></script><script src="domain/stats.js?v=2026-12-21-s1p"></script><script src="domain/goal.js?v=2026-12-21-s1p"></script><script src="domain/backup.js?v=2026-12-21-s1p"></script><script src="engine/safety.js?v=2026-12-21-s1p"></script><script src="engine/rules/energy.js?v=2026-12-21-s1p"></script><script src="engine/resolver.js?v=2026-12-21-s1p"></script><script src="engine/explain.js?v=2026-12-21-s1p"></script><script src="engine/context.js?v=2026-12-21-s1p"></script><script src="ui/nutrition.js?v=2026-12-21-s1p"></script></head><body class="consent-locked"><main><header><div><small>DEIN TRAINING • DEINE DATEN</small><h1>Athletik <span style="color:var(--accent)">360</span></h1></div><span class="pill">Offline-fähig</span></header><section id="home"><div class="home-head"><span class="hint" id="homeDate"></span></div><div class="main-card" id="mainCard"></div><div class="notice" id="seasonLine" hidden></div><div class="card" id="sportBlockCard" hidden></div><div class="card" id="plansCard" hidden></div><div class="card week-card" id="weekCard"></div><div class="card" id="backupCard" hidden></div><div class="card" id="startDateCard" hidden></div><div class="card" id="nutritionCard"></div><div id="homeReadinessNote"></div><details class="card precheck-wrap" id="precheckWrap"><summary><span><b>Tages-Check</b> <span class="hint">· optional</span></span><span class="precheck-open">Ausfüllen ›</span></summary><div class="card readiness-card" id="precheckCard">
- <div class="row space"><div><h2>Vor dem Training</h2><p class="hint">Kurzer Tages-Check · freiwillig · keine Diagnose</p></div><span class="pill" id="readinessDate"></span></div>
+</style><script src="build.js?v=2026-12-22-c1"></script><script src="storage-v2.js?v=2026-12-22-c1"></script><script>/* Testversion: Stimmt die Speicherdatei nicht, nichts speichern und neu laden. */if(self.A360_BUILD&&self.A360_BUILD.channel==='test'&&!(typeof StorageV2!=='undefined'&&StorageV2.DB_NAME==='athletik360_test_v2')){self.A360_HALT=true;try{for(const k of Object.keys(StorageV2))StorageV2[k]=()=>Promise.reject(new Error('Testversion angehalten'))}catch(e){}document.addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.id='testHalt';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2000;background:#0c1413;color:#fff;padding:40px 20px;font:16px system-ui;text-align:center';d.textContent='Die Testversion wird gerade aktualisiert. Es wurde nichts gespeichert. Bitte lade die Seite gleich neu.';document.body.appendChild(d)});if(navigator.serviceWorker){navigator.serviceWorker.register('./sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload())}}</script><script>if(self.A360_BUILD&&self.A360_BUILD.channel==='test'){document.title='TEST · '+document.title;document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.id='testBanner';b.textContent='TESTVERSION';b.setAttribute('role','status');b.style.cssText='position:sticky;top:0;z-index:3000;background:#b3261e;color:#fff;text-align:center;font-weight:700;padding:6px 8px;letter-spacing:.08em';document.body.prepend(b)})}</script><script src="sources.js?v=2026-12-22-c1"></script><script src="domain/energy.js?v=2026-12-22-c1"></script><script src="domain/trend.js?v=2026-12-22-c1"></script><script src="domain/macros.js?v=2026-12-22-c1"></script><script src="domain/gymrun.js?v=2026-12-22-c1"></script><script src="domain/body.js?v=2026-12-22-c1"></script><script src="domain/training.js?v=2026-12-22-c1"></script><script src="domain/muscles.js?v=2026-12-22-c1"></script><script src="domain/swap.js?v=2026-12-22-c1"></script><script src="domain/sportblock.js?v=2026-12-22-c1"></script><script src="domain/workouts.js?v=2026-12-22-c1"></script><script src="domain/progress.js?v=2026-12-22-c1"></script><script src="domain/load.js?v=2026-12-22-c1"></script><script src="domain/dayneed.js?v=2026-12-22-c1"></script><script src="domain/season.js?v=2026-12-22-c1"></script><script src="domain/regeneration.js?v=2026-12-22-c1"></script><script src="domain/readiness.js?v=2026-12-22-c1"></script><script src="domain/stats.js?v=2026-12-22-c1"></script><script src="domain/goal.js?v=2026-12-22-c1"></script><script src="domain/backup.js?v=2026-12-22-c1"></script><script src="engine/safety.js?v=2026-12-22-c1"></script><script src="engine/rules/energy.js?v=2026-12-22-c1"></script><script src="engine/resolver.js?v=2026-12-22-c1"></script><script src="engine/explain.js?v=2026-12-22-c1"></script><script src="engine/context.js?v=2026-12-22-c1"></script><script src="ui/nutrition.js?v=2026-12-22-c1"></script></head><body class="consent-locked"><main><header><div><small>DEIN TRAINING • DEINE DATEN</small><h1>Athletik <span style="color:var(--accent)">360</span></h1></div><span class="pill">Offline-fähig</span></header><section id="home"><div class="home-head"><span class="hint" id="homeDate"></span></div><div class="card" id="weeklyCard" hidden></div><div class="main-card" id="mainCard"></div><div class="notice" id="seasonLine" hidden></div><div class="card" id="sportBlockCard" hidden></div><div class="card" id="plansCard" hidden></div><div class="card week-card" id="weekCard"></div><div class="card" id="backupCard" hidden></div><div class="card" id="startDateCard" hidden></div><div class="card" id="analysisCard" hidden></div><div class="card" id="nutritionCard"></div><div id="homeReadinessNote"></div><details class="card precheck-wrap" id="precheckWrap"><summary><span><b>Tages-Check</b> <span class="hint">· vor dem Training</span></span><span class="precheck-open">Ausfüllen ›</span></summary><div class="card readiness-card" id="precheckCard">
+ <div class="row space"><div><h2>Vor dem Training</h2><p class="hint">Kurzer Tages-Check · keine Diagnose</p></div><span class="pill" id="readinessDate"></span></div>
  <div class="readiness-fields">
  <div><label for="preEnergy">Energie (1 bis 5)</label><select id="preEnergy"><option value="">Nicht angegeben</option><option value="1">1 · Sehr gering</option><option value="2">2 · Gering</option><option value="3">3 · Mittel</option><option value="4">4 · Gut</option><option value="5">5 · Sehr gut</option></select></div>
  <div><label for="preSleep">Schlafqualität (1 bis 5)</label><select id="preSleep"><option value="">Nicht angegeben</option><option value="1">1 · Sehr schlecht</option><option value="2">2 · Schlecht</option><option value="3">3 · Mittel</option><option value="4">4 · Gut</option><option value="5">5 · Sehr gut</option></select></div>
  <div><label for="preSoreness">Muskelbeschwerden (1 bis 5)</label><select id="preSoreness"><option value="">Nicht angegeben</option><option value="1">1 · Keine</option><option value="2">2 · Gering</option><option value="3">3 · Mittel</option><option value="4">4 · Stark</option><option value="5">5 · Sehr stark</option></select></div>
  <div><label for="preStress">Stress (1 bis 5)</label><select id="preStress"><option value="">Nicht angegeben</option><option value="1">1 · Wenig</option><option value="2">2 · Gering</option><option value="3">3 · Mittel</option><option value="4">4 · Viel</option><option value="5">5 · Sehr viel</option></select></div>
  <div><label for="preSleepHours">Schlafdauer (Std.)</label><div class="stepper"><button type="button" id="sleepHoursMinus" aria-label="Schlafdauer 0,5 Stunden weniger" onclick="stepSleepHours(-1)">−</button><input id="preSleepHours" inputmode="decimal" placeholder="z. B. 7,5"><button type="button" id="sleepHoursPlus" aria-label="Schlafdauer 0,5 Stunden mehr" onclick="stepSleepHours(1)">+</button></div></div>
+ <div><label for="preHrv">HRV heute (ms, freiwillig)</label><input id="preHrv" inputmode="decimal" placeholder="z. B. 55"></div>
+ <div><label for="preRhr">Ruhepuls heute (freiwillig)</label><input id="preRhr" inputmode="numeric" placeholder="z. B. 52"></div>
  </div><div class="row" style="margin-top:12px"><button class="primary" onclick="savePrecheck()">Tages-Check speichern</button><button onclick="clearPrecheck()">Zurücksetzen</button></div>
  <div id="readinessAdvice" class="readiness-advice" aria-live="polite">Noch kein Tages-Check vorhanden. Du kannst trotzdem trainieren.</div>
  </div></details><div class="card last-card" id="lastCard"></div></section>
@@ -326,6 +330,15 @@ body.consent-locked>*:not(#consentGate):not(#testBanner){display:none!important}
 <div class="row space" style="margin-top:14px"><h3>Deine Übungen</h3><button onclick="addExercise()">+ Übung</button></div>
 </details>
 </div><div id="cardioFields" hidden><p class="hint" id="clubHint" hidden></p><div class="grid"><div><label>Sportart</label><select id="sport"><option>Radfahren Indoor</option><option>Rennrad</option><option>Radfahren (allgemein)</option><option>Mountainbike</option><option>Laufen</option><option>Gehen</option><option>Schwimmen</option><option>Ergometer</option><option>Andere</option></select></div><div><label>Distanz (km)</label><input id="distance" type="number" step="0.01" min="0" placeholder="optional"></div><div><label>Ø Herzfrequenz (bpm)</label><input id="hr" type="number" min="0" placeholder="optional"></div><div><label>Ø Leistung (Watt)</label><input id="power" type="number" min="0" placeholder="optional"></div><div><label>Max. Puls (bpm)</label><input id="maxhr" type="number" min="0" placeholder="optional"></div><div><label>Training / Zone</label><select id="zone"><option>Locker / GA1</option><option>Tempo</option><option>Schwelle</option><option>VO₂max-Intervalle</option><option>HIIT / anaerob</option><option>Regeneration</option><option>Sonstiges</option></select></div></div><label>Intervalle / Trainingsinhalt</label><textarea id="intervals" rows="2" placeholder="z. B. 4 × 3 Min bei RPE 8; 3 Min locker"></textarea></div><details id="workoutNotes" class="session-details"><summary>Notizen / Beschwerden (optional)</summary><div class="session-fields"><label for="notes">Notizen / Schmerzen / Regeneration</label><textarea id="notes" rows="3" placeholder="Wie lief die Einheit? Gelenke, Energie, Besonderheiten"></textarea><button class="danger" type="button" onclick="discardTraining()">Trainingsentwurf verwerfen</button></div></details><div class="finish-launch"><button class="primary" onclick="saveSession()">✓ Training abschließen</button><button onclick="discardTraining()">Verwerfen</button></div></div></section>
+<dialog id="checkGate" class="program-intro" aria-labelledby="gateTitle"><div class="intro-head"><div><div class="hint">VOR DEM TRAINING</div><h2 id="gateTitle">Wie geht es dir heute?</h2></div><button type="button" onclick="checkGateClose()" aria-label="Schließen">✕</button></div><div class="intro-body"><p class="hint">Kurzer Check, keine Diagnose. Daraus schlägt die App vor, wie das Training heute aussehen kann.</p><div class="readiness-fields">
+ <div><label for="gateEnergy">Energie</label><select id="gateEnergy"><option value="">Bitte wählen</option><option value="1">1 · Sehr gering</option><option value="2">2 · Gering</option><option value="3">3 · Mittel</option><option value="4">4 · Gut</option><option value="5">5 · Sehr gut</option></select></div>
+ <div><label for="gateSleep">Schlafqualität</label><select id="gateSleep"><option value="">Bitte wählen</option><option value="1">1 · Sehr schlecht</option><option value="2">2 · Schlecht</option><option value="3">3 · Mittel</option><option value="4">4 · Gut</option><option value="5">5 · Sehr gut</option></select></div>
+ <div><label for="gateSoreness">Muskelbeschwerden</label><select id="gateSoreness"><option value="">Bitte wählen</option><option value="1">1 · Keine</option><option value="2">2 · Gering</option><option value="3">3 · Mittel</option><option value="4">4 · Stark</option><option value="5">5 · Sehr stark</option></select></div>
+ <div><label for="gateSleepHours">Schlafdauer (Std.)</label><input id="gateSleepHours" inputmode="decimal" placeholder="z. B. 7,5"></div>
+ <div><label for="gateStress">Stress (freiwillig)</label><select id="gateStress"><option value="">Nicht angegeben</option><option value="1">1 · Wenig</option><option value="2">2 · Gering</option><option value="3">3 · Mittel</option><option value="4">4 · Viel</option><option value="5">5 · Sehr viel</option></select></div>
+ <div><label for="gateHrv">HRV heute (ms, freiwillig)</label><input id="gateHrv" inputmode="decimal" placeholder="z. B. 55"></div>
+ <div><label for="gateRhr">Ruhepuls heute (freiwillig)</label><input id="gateRhr" inputmode="numeric" placeholder="z. B. 52"></div>
+</div><p class="nutri-err" id="gateErr" role="alert"></p><div class="row" style="margin-top:12px"><button class="primary" onclick="checkGateSave()">Weiter zum Training</button><button onclick="checkGateSkip()">Ohne Check starten</button></div></div></dialog><dialog id="weeklyDialog" class="program-intro" aria-labelledby="weeklyTitle" oncancel="event.preventDefault()"><div class="intro-head"><div><div class="hint">JEDEN SONNTAG</div><h2 id="weeklyTitle">Wochenanalyse</h2></div></div><div class="intro-body"><div id="weeklyBody"></div><p class="nutri-err" id="weeklyErr" role="alert"></p><div class="row"><button type="button" class="primary" onclick="weeklySave()">Speichern</button><button type="button" onclick="weeklyLater()">Später</button></div></div></dialog>
 <dialog id="programIntro" class="program-intro" aria-labelledby="introTitle"><div class="intro-head"><div><div class="hint">DEIN TRAININGSPLAN</div><h2 id="introTitle">Training vorbereiten</h2></div><button type="button" onclick="closeProgramIntro()" aria-label="Schließen">✕</button></div><div class="intro-body"><p class="intro-lead">Deine Progressionshinweise vor dem Start. Die Gewichte sind Vorschläge, keine automatischen Anpassungen.</p><div id="introAdvice"></div></div><div class="intro-footer"><button onclick="closeProgramIntro()">Zurück</button><button class="primary" onclick="beginProgramIntro()">Training starten →</button></div></dialog>
 <dialog id="restBreakDialog" class="rest-break-dialog" aria-labelledby="restBreakTitle" aria-modal="true"><div class="rest-break-content"><div id="restBreakTitle" class="rest-break-caption">⏱ Deine Satzpause</div><div class="rest-break-clock" id="restBreakClock" role="timer" aria-live="off">02:00</div><div id="restBreakStatus" class="rest-break-status">Die Pause läuft. Du kannst jederzeit weitermachen.</div><button type="button" class="primary rest-break-main-action" id="restBreakNext" onclick="restOverlayContinue()">Weiter zum nächsten Satz</button><div class="rest-break-secondary"><button type="button" onclick="closeRestOverlay()">Ausblenden</button><button type="button" onclick="restToggle()" id="restBreakToggle">Pausieren</button><button type="button" onclick="restStop();closeRestOverlay()">Beenden</button></div><p class="hint" style="margin-top:16px">Die Zeit läuft im Hintergrund weiter, auch wenn du die Übung wechselst.</p></div></dialog>
 <dialog id="reviewDialog" class="review-dialog" aria-labelledby="reviewTitle"><div id="reviewBody"></div></dialog>
@@ -395,6 +408,7 @@ body.consent-locked>*:not(#consentGate):not(#testBanner){display:none!important}
 
 <section id="plans" hidden>
  <div class="card"><div class="row space"><div><h2>Meine Trainingspläne</h2><p class="hint">Erstelle individuelle Trainingspläne mit eigenen Übungen. Bereits gespeicherte Pläne und Trainingseinheiten bleiben erhalten.</p></div><button class="primary" onclick="createPlan()">+ Neuer Plan</button></div><div id="myPlanList" class="plan-list"></div></div>
+ <details class="card" id="enduranceWeekCard"><summary><b>Ausdauer pro Woche</b></summary><p class="hint">Geplante Rad-, Lauf- und Schwimmeinheiten. Damit schätzt die App deinen Bedarf pro Tag.</p><div id="enduranceWeekList"></div><div class="grid"><div><label for="ewDay">Tag</label><select id="ewDay"><option value="0">Mo</option><option value="1">Di</option><option value="2">Mi</option><option value="3">Do</option><option value="4">Fr</option><option value="5">Sa</option><option value="6">So</option></select></div><div><label for="ewKind">Art</label><select id="ewKind"><option value="rad">Rad</option><option value="lauf">Lauf</option><option value="schwimmen">Schwimmen</option><option value="ausdauer">Andere Ausdauer</option></select></div><div><label for="ewMin">Minuten</label><input id="ewMin" type="number" inputmode="numeric" min="10" max="600" step="5" value="60"></div><div><label for="ewEffort">Anstrengung 1 bis 10</label><input id="ewEffort" type="number" inputmode="numeric" min="1" max="10" value="5"></div></div><button type="button" onclick="enduranceWeekAdd()">Eintrag hinzufügen</button><p id="ewErr" class="hint" role="alert"></p></details>
  <div class="card" id="planEditor" hidden><div class="row space"><h2 id="planEditorTitle">Plan bearbeiten</h2><button onclick="closePlanEditor()">Schließen</button></div>
  <label for="planName">Name des Trainingsplans</label><input id="planName" maxlength="70" placeholder="z. B. Mein Push-Training" onchange="updatePlanTitle(this.value)">
  <label for="planProgram">Programm</label><input id="planProgram" list="programList" maxlength="40" placeholder="z. B. Ganzkörper A/B" onchange="setPlanProgram(this.value)"><datalist id="programList"></datalist>
@@ -427,43 +441,114 @@ function notify(s){el('toast').textContent=s;el('toast').style.display='block';s
 let readinessEntries=[];
 function precheckFor(date){return readinessEntries.find(x=>x.date===date)||null}
 function readinessOption(x){const n=Number(x);return x===null||x===undefined||x===''||!Number.isInteger(n)||n<1||n>5?null:n}
-function assessReadiness(entry,history){
- if(!entry||[entry.energy,entry.sleep,entry.soreness].some(x=>readinessOption(x)===null))return {status:'unvollständig',message:'Für eine Einordnung fehlen Angaben. Das bedeutet weder gute noch schlechte Erholung.',caution:false};
- const low=A360.regeneration.readinessLow(entry),high=entry.soreness>=4;
- const same=history.filter(x=>x.date<entry.date&&x.date>=dateShift(entry.date,-7)).sort((a,b)=>b.date.localeCompare(a.date));
- const repeated=same.some(x=>readinessOption(x.energy)!==null&&readinessOption(x.sleep)!==null&&readinessOption(x.soreness)!==null&&(A360.regeneration.readinessLow(x)||x.soreness>=4));
- if(low&&high)return {status:'Belastung überprüfen',message:'Niedrige Energie oder Schlafqualität zusammen mit ausgeprägten Muskelbeschwerden. Intensität und Umfang heute überprüfen; Beschwerden und Technik priorisieren.',caution:true};
- if(repeated&&(low||high))return {status:'Belastung überprüfen',message:'Auffällige Selbstauskünfte an mehreren Tagen innerhalb einer Woche. Belastung, Alltag und Erholung gemeinsam prüfen.',caution:true};
- if(low||high)return {status:'Tagesform beachten',message:'Ein einzelner auffälliger Wert ist kein Überlastungsnachweis. Heute behutsam starten und Belastung an Verlauf, Beschwerden und Technik anpassen.',caution:true};
- return {status:'Keine auffälligen Angaben',message:'Die heutigen Antworten zeigen keine auffällige Kombination. Das ist keine Bestätigung vollständiger Erholung; halte dich an Technik, RIR und den Trainingsplan.',caution:false};
-}
+// Paket A: Einordnung aus domain/readiness.js (eine Funktion für Check, Verlauf und Vorschlag, Regel 8).
+function readinessOpts(){let warning=false,prot=false;try{const cx=nutritionCtx(),ids=new Set([...(cx?.safety?.reasons||[]),...(cx?.safety?.notes||[])].map(x=>x?.id));warning=ids.has('S4')}catch(e){}try{const g=sportProtection();prot=warning||g.noJumps||g.hideStudy||g.swapMode!==null}catch(e){prot=true}return {warning,protected:prot}}
+function assessReadiness(entry,history,opts){return A360.readiness.assess(entry,history,opts||{})}
 function dateShift(iso,days){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function renderReadiness(){
  const date=today(),entry=precheckFor(date);el('readinessDate').textContent=displayDate(date);renderHomeReadinessNote();if(typeof renderNutrition==="function")renderNutrition();
  for(const [field,id] of [['energy','preEnergy'],['sleep','preSleep'],['soreness','preSoreness'],['stress','preStress']])el(id).value=entry?.[field]??'';
- el('preSleepHours').value=entry&&entry.sleepHours!=null?String(entry.sleepHours).replace('.',','):'';
- const advice=assessReadiness(entry,readinessEntries),node=el('readinessAdvice');
- node.classList.toggle('caution',advice.caution);node.innerHTML='<strong>'+esc(entry?advice.status:'Kein Tages-Check')+'</strong>'+esc(entry?advice.message:'Optional vor dem Training ausfüllen. Ohne Angaben keine automatische Beurteilung.');
+ el('preSleepHours').value=entry&&entry.sleepHours!=null?String(entry.sleepHours).replace('.',','):'';el('preHrv').value=entry&&entry.hrv!=null?String(entry.hrv).replace('.',','):'';el('preRhr').value=entry?.rhr??'';
+ const ro=readinessOpts(),advice=assessReadiness(entry,readinessEntries,ro),node=el('readinessAdvice');
+ node.classList.toggle('caution',advice.caution);node.innerHTML='<strong>'+esc(entry?advice.status:'Kein Tages-Check')+'</strong>'+esc(entry?advice.message:'Vor dem Training ausfüllen. Ohne Angaben keine Einordnung.');
  const history=el('readinessTrend');if(!history)return;
  const recent=readinessEntries.filter(x=>x.date<=date&&x.date>=dateShift(date,-30)).slice().sort((a,b)=>b.date.localeCompare(a.date));
  if(!recent.length){history.innerHTML='<p class="hint">Noch keine Check-ins im letzten Monat.</p>';return}
- history.innerHTML='<div class="readiness-trend">'+recent.map(x=>{const state=assessReadiness(x,readinessEntries);return '<article><strong>'+esc(displayDate(x.date))+'</strong> · Energie '+esc(x.energy??'-')+'/5 · Schlaf '+esc(x.sleep??'-')+'/5 · Beschwerden '+esc(x.soreness??'-')+'/5'+(readinessOption(x.stress)!==null?' · Stress '+esc(x.stress)+'/5':'')+(sleepHoursValue(x.sleepHours)!==null?' · Schlaf '+esc(String(x.sleepHours).replace('.',','))+' Std.':'')+'<br><span class="hint">'+esc(state.status)+'</span></article>'}).join('')+'</div>';
+ history.innerHTML='<div class="readiness-trend">'+recent.map(x=>{const state=assessReadiness(x,readinessEntries,ro);return '<article><strong>'+esc(displayDate(x.date))+'</strong> · Energie '+esc(x.energy??'-')+'/5 · Schlaf '+esc(x.sleep??'-')+'/5 · Beschwerden '+esc(x.soreness??'-')+'/5'+(readinessOption(x.stress)!==null?' · Stress '+esc(x.stress)+'/5':'')+(sleepHoursValue(x.sleepHours)!==null?' · Schlaf '+esc(String(x.sleepHours).replace('.',','))+' Std.':'')+'<br><span class="hint">'+esc(state.status)+'</span></article>'}).join('')+'</div>';
 }
 function sleepHoursValue(v){if(v===null||v===undefined||String(v).trim()==='')return null;const n=Number(String(v).trim().replace(',','.'));return Number.isFinite(n)&&n>=0&&n<=14?n:null}
 function stepSleepHours(dir){const raw=el('preSleepHours').value.trim(),cur=raw===''?null:Number(raw.replace(',','.'));let n=Number.isFinite(cur)?cur:7;n=Math.min(14,Math.max(0,Math.round((n+dir*0.5)*2)/2));el('preSleepHours').value=String(n).replace('.',',')}
+// Paket A: Ein Formular-Leser für Tages-Check und Pflicht-Check (Regel 8). required: Pflichtfelder des Checks vor dem Training.
+const PRECHECK_FIELDS=['energy','sleep','soreness','stress','sleepHours','hrv','rhr'];
+function readPrecheckForm(prefix,required){
+ const v=id=>{const n=el(prefix+id);return n?n.value:''};
+ const record={date:today(),energy:readinessOption(v('Energy')),sleep:readinessOption(v('Sleep')),soreness:readinessOption(v('Soreness'))};
+ const stress=readinessOption(v('Stress'));if(stress!==null)record.stress=stress;
+ const hoursRaw=String(v('SleepHours')).trim();
+ if(hoursRaw!==''){const h=sleepHoursValue(hoursRaw);if(h===null)return {error:'Bitte eine Schlafdauer zwischen 0 und 14 Stunden eingeben, zum Beispiel 6,5.'};record.sleepHours=h}
+ const L=A360.readiness.LIMITS,num=x=>Number(String(x).trim().replace(',','.'));
+ const hrvRaw=String(v('Hrv')).trim();if(hrvRaw!==''){const n=num(hrvRaw);if(A360.readiness.inRange(n,L.HRV)===null)return {error:'Bitte eine HRV zwischen '+L.HRV[0]+' und '+L.HRV[1]+' ms eingeben oder leer lassen.'};record.hrv=n}
+ const rhrRaw=String(v('Rhr')).trim();if(rhrRaw!==''){const n=num(rhrRaw);if(!Number.isInteger(n)||A360.readiness.inRange(n,L.RHR)===null)return {error:'Bitte einen Ruhepuls zwischen '+L.RHR[0]+' und '+L.RHR[1]+' eingeben oder leer lassen.'};record.rhr=n}
+ if(required){
+  if(record.energy===null)return {error:'Bitte deine Energie angeben.'};
+  if(record.sleep===null)return {error:'Bitte deine Schlafqualität angeben.'};
+  if(record.soreness===null)return {error:'Bitte Muskelbeschwerden angeben.'};
+  if(record.sleepHours===undefined)return {error:'Bitte die Schlafdauer angeben.'};
+ }
+ return {record};
+}
+// Felder, die das Formular nicht kennt (zum Beispiel die Entscheidung zum Vorschlag), bleiben erhalten (Regel 10).
+function mergePrecheck(record){const old=precheckFor(record.date)||{},keep={};for(const [k,x] of Object.entries(old))if(!PRECHECK_FIELDS.includes(k)&&k!=='skipped')keep[k]=x;return {...keep,...record}}
 async function savePrecheck(){
- const record={date:today(),energy:readinessOption(el('preEnergy').value),sleep:readinessOption(el('preSleep').value),soreness:readinessOption(el('preSoreness').value)};
- const stress=readinessOption(el('preStress').value);if(stress!==null)record.stress=stress;
- const hoursRaw=el('preSleepHours').value.trim();
- if(hoursRaw!==''){const h=sleepHoursValue(hoursRaw);if(h===null){alert('Bitte eine Schlafdauer zwischen 0 und 14 Stunden eingeben, zum Beispiel 6,5.');return}record.sleepHours=h}
- if([record.energy,record.sleep,record.soreness,record.stress,record.sleepHours].every(x=>x===null||x===undefined)){alert('Bitte mindestens eine Angabe wählen oder Zurücksetzen verwenden.');return}
- const next=[...readinessEntries.filter(x=>x.date!==record.date),record].sort((a,b)=>a.date.localeCompare(b.date));
- try{await StorageV2.put('readiness',next);readinessEntries=next;renderReadiness();notify('Tages-Check gespeichert')}
+ const r=readPrecheckForm('pre',false);if(r.error){alert(r.error);return}const record=r.record;
+ if([record.energy,record.sleep,record.soreness,record.stress,record.sleepHours,record.hrv,record.rhr].every(x=>x===null||x===undefined)){alert('Bitte mindestens eine Angabe wählen oder Zurücksetzen verwenden.');return}
+ const full=mergePrecheck(record),next=[...readinessEntries.filter(x=>x.date!==record.date),full].sort((a,b)=>a.date.localeCompare(b.date));
+ try{await StorageV2.put('readiness',next);readinessEntries=next;dataVersion++;renderReadiness();notify('Tages-Check gespeichert')}
  catch(e){alert('Tages-Check konnte nicht gespeichert werden: '+e.message)}
+}
+// Paket A: Pflicht-Check vor dem Training. Ein vollständiger Check oder „Ohne Check starten“ gilt für alle Einheiten des Tages.
+let checkGateTarget=null;
+// Paket A Task 3: Ampel und Vorschlag in der Vorbereitung. „Übernehmen“ wirkt nur auf die heutige Einheit (Regel 3).
+const AMPEL_LABEL={gruen:'Grün',gelb:'Gelb',rot:'Rot',unvollstaendig:'Keine Einordnung'};
+const PROPOSAL_TEXT={light:'Vorschlag: heute leichter, ein Satz weniger je Übung und eine Wiederholung mehr in Reserve als sonst. Ausdauer heute locker statt hart.',recovery:'Vorschlag: Heute Erholung oder sehr leicht, zum Beispiel Mobilität oder lockere Ausdauer. Wenn du trainierst: höchstens 2 Sätze je Übung und eine Wiederholung mehr in Reserve.'};
+function readinessToday(){const e=precheckFor(today());if(!e||e.skipped===true&&!A360.readiness.complete(e))return {entry:e,advice:null};return {entry:e,advice:assessReadiness(e,readinessEntries,readinessOpts())}}
+function readinessChoice(){const {entry,advice}=readinessToday();if(!entry||!advice)return 'normal';const d=entry.decision;return (d==='light'||d==='recovery')&&(advice.proposal==='light'||advice.proposal==='recovery')?d:'normal'}
+function ampelHTML(){
+ const {entry,advice}=readinessToday();
+ if(!entry||!advice)return entry&&entry.skipped===true?'<p class="notice">Ohne Angaben ist keine Einordnung möglich.</p>':'';
+ const head=`<div class="ampel ampel-${advice.ampel}"><span class="ampel-dot" aria-hidden="true"></span><strong>${esc(AMPEL_LABEL[advice.ampel]||'')} · ${esc(advice.status)}</strong></div>`;
+ const why=advice.reasons.length?`<ul class="intro-list">${advice.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'';
+ let tail='';
+ if(advice.proposal==='light'||advice.proposal==='recovery'){
+  const d=entry.decision;
+  if(d==='light'||d==='recovery')tail='<p class="hint">Übernommen: Die heutige Einheit ist leichter. Dein Plan bleibt unverändert.</p><button type="button" onclick="readinessDecide(\'normal\')">Doch normal trainieren</button>';
+  else if(d==='normal')tail='<p class="hint">Du trainierst heute wie geplant.</p><button type="button" onclick="readinessDecide(\''+advice.proposal+'\')">Vorschlag übernehmen</button>';
+  else tail=`<p>${esc(PROPOSAL_TEXT[advice.proposal])}</p><div class="row"><button type="button" class="primary" onclick="readinessDecide('${advice.proposal}')">Übernehmen</button><button type="button" onclick="readinessDecide('normal')">Normal trainieren</button></div>`;
+ }else if(advice.proposal==='none')tail=`<p>${esc(advice.message)}</p>`;
+ return `<div class="notice readiness-ampel">${head}${why}${tail}</div>`;
+}
+let readinessDecideBusy=false;
+async function readinessDecide(choice){
+ if(readinessDecideBusy||!['light','recovery','normal'].includes(choice))return;
+ if(!consentValid(consentRecord))return;
+ const old=precheckFor(today());if(!old)return;
+ readinessDecideBusy=true;
+ try{
+  const rec={...old,decision:choice,decidedAt:new Date().toISOString()},next=[...readinessEntries.filter(x=>x.date!==rec.date),rec].sort((a,b)=>a.date.localeCompare(b.date));
+  await StorageV2.put('readiness',next);readinessEntries=next;dataVersion++;
+  const box=el('introAdvice'),top=box&&box.querySelector('.readiness-ampel');if(top)top.outerHTML=ampelHTML();
+ }catch(e){alert('Die Entscheidung konnte nicht gespeichert werden: '+e.message)}
+ finally{readinessDecideBusy=false}
+}
+function checkGateNeeded(date){const e=precheckFor(date);if(!e)return true;if(e.skipped===true)return false;return !(A360.readiness.complete(e)&&sleepHoursValue(e.sleepHours)!==null)}
+function checkGateOpen(target){
+ checkGateTarget=target;const e=precheckFor(today())||{};
+ for(const [f,id] of [['energy','Energy'],['sleep','Sleep'],['soreness','Soreness'],['stress','Stress']])el('gate'+id).value=e[f]??'';
+ el('gateSleepHours').value=e.sleepHours!=null?String(e.sleepHours).replace('.',','):'';el('gateHrv').value=e.hrv!=null?String(e.hrv).replace('.',','):'';el('gateRhr').value=e.rhr??'';
+ el('gateErr').textContent='';const d=el('checkGate');if(!d.open)d.showModal();
+}
+function checkGateClose(){el('checkGate').close();checkGateTarget=null}
+// Befund 2: Beim Sportblock zuerst die Einordnung zeigen, wenn der Check Gelb oder Rot ergibt (nur Text, der Block bleibt gleich).
+function sportAmpelNote(){const a=readinessToday().advice;if(!a||(a.ampel!=='gelb'&&a.ampel!=='rot'))return '';const txt=a.proposal==='none'?a.message:PROPOSAL_TEXT[a.proposal]||a.message;return `<div class="notice notice-warn" id="sbAmpel"><b>${esc(AMPEL_LABEL[a.ampel])} · ${esc(a.status)}</b><br>${esc(txt)}</div>`}
+function checkGateContinue(){const t=checkGateTarget;checkGateClose();if(!t)return;if(t.kind==='sport'){if(sportAmpelNote()){show('home');renderSportBlockCard();const c=el('sportBlockCard');if(c&&c.scrollIntoView)c.scrollIntoView({block:'start'});return}startSportBlock()}else startTemplate(t.id)}
+let checkGateBusy=false;
+async function checkGatePut(record){
+ if(!consentValid(consentRecord)){el('gateErr').textContent='Ohne gültige Einwilligung wird nichts gespeichert.';return false}
+ const next=[...readinessEntries.filter(x=>x.date!==record.date),record].sort((a,b)=>a.date.localeCompare(b.date));
+ try{await StorageV2.put('readiness',next);readinessEntries=next;dataVersion++;renderReadiness();return true}
+ catch(e){el('gateErr').textContent='Der Check konnte nicht gespeichert werden: '+e.message;return false}
+}
+async function checkGateSave(){
+ if(checkGateBusy)return;checkGateBusy=true;
+ try{const r=readPrecheckForm('gate',true);if(r.error){el('gateErr').textContent=r.error;return}if(await checkGatePut(mergePrecheck(r.record)))checkGateContinue()}finally{checkGateBusy=false}
+}
+async function checkGateSkip(){
+ if(checkGateBusy)return;checkGateBusy=true;
+ try{const old=precheckFor(today());if(await checkGatePut({...(old||{date:today()}),skipped:true}))checkGateContinue()}finally{checkGateBusy=false}
 }
 async function clearPrecheck(){
  const next=readinessEntries.filter(x=>x.date!==today());
- try{await StorageV2.put('readiness',next);readinessEntries=next;renderReadiness();notify('Tages-Check zurückgesetzt')}
+ try{await StorageV2.put('readiness',next);readinessEntries=next;dataVersion++;renderReadiness();notify('Tages-Check zurückgesetzt')}
  catch(e){alert('Zurücksetzen fehlgeschlagen: '+e.message)}
 }
 const REGEN_NOTES='<p class="hint">Hinweise zu Energieverfügbarkeit, Schlaf und Stress sind keine Diagnose.</p><p class="hint">Praxisregeln in diesem Bereich: Stress ab 4 zählt wie niedrige Energie, die Schwelle von 3 der letzten 7 Tage bei Schlaf und Tagesform, der Hinweis bei Energieverfügbarkeit unter 30 an mindestens 4 von 7 Tagen, die Einteilung bei Frauen in ab 45, 30 bis unter 45 und unter 30, das Mittel über 7 Tage, der Ruheanteil des Trainingsverbrauchs aus dem Grundumsatz, wenn die Uhr ihn nicht liefert, die Kalorien der Uhr als Trainingsverbrauch, der Vorschlag von etwa 150 kcal, die Schwelle von 3 Prozent beim Re-Test und das Zeitfenster von 42 Tagen für den Re-Test, der Ausschluss von Gehen und Wandern ohne Anstrengungsangabe beim Bewegungszuschlag. Uns ist keine Studie dazu bekannt.</p><p class="hint">Praxisregel: Der Bewegungszuschlag steigt gleichmäßig von 8 bis 16 gezählten Einheiten in 28 Tagen und wird auf 50 kcal gerundet, damit das Energieziel nicht springt. Ändert er das Energieziel gegenüber gestern, nennt die Karte den Grund. Uns ist keine Studie dazu bekannt.</p><p class="hint">Für Männer gibt es keinen gesicherten Grenzwert. Studien zeigen, dass Männer erst bei stärkerem Defizit reagieren. Es gibt aber deutlich weniger Daten als zu Frauen, und auch Männer können betroffen sein.</p>';
@@ -558,6 +643,7 @@ function closeProgramIntro(){el('programIntro').close();chosenProgram=null}
 function startTemplate(name){
  if(!effectivePlan(name))return;
  if(!effectivePlan(name).length){const i=customPlans.findIndex(p=>p.id===name);show('plans');if(i>=0)editPlan(i);notify('Dieser Plan hat noch keine Übungen.');return}
+ if(checkGateNeeded(today())){checkGateOpen({kind:'plan',id:name});return}
  {const p=currentPause(db,setupProfile,today());if(p&&p.reason===null){pauseAskOpen(name);return}}
  if(activeInjury(setupProfile)){const q=effectivePlan(name).find(e=>!e.missingEquipment&&injuryCheck(e.name,setupProfile).state==='ask');if(q){injuryAskOpen(q.name,injuryCheck(q.name,setupProfile),name);return}}
  chosenProgram=name;
@@ -570,7 +656,7 @@ function startTemplate(name){
  const phaseLines=phaseSummary(exercises.filter(e=>!e.missingEquipment&&!paused.includes(e.name)));
  const switchHint=planSwitchHint(name,setupProfile,deloadPlan,db,today());
  const stallNotes=plateauNotes(exercises.filter(e=>!paused.includes(e.name)),db,today());
- el('introAdvice').innerHTML=`${pauseReasonLine()}${currentPause(db,setupProfile,today())?.reason==='krank'?'<p class="notice">Erst trainieren, wenn du wieder fit bist. Beginne locker. Bei Fieber oder wenn du unsicher bist, frag vorher eine Ärztin oder einen Arzt.</p>':''}${switchHint?`<p class="notice">${esc(switchHint)}</p>`:''}${stallNotes.length?`<div class="notice"><ul class="intro-list">${stallNotes.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}${seasonIntroLines(today()).map(l=>`<p class="hint">${esc(l)}</p>`).join('')}<p class="hint">${exercises.length} ${exercises.length===1?'Übung':'Übungen'} · zuerst: <strong>${esc(rehab[0]?.name||first.name)}</strong></p>${phaseLines.length?`<div class="notice"><ul class="intro-list">${phaseLines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}${missing.length?`<p class="notice notice-warn">Ausrüstung fehlt, nicht im Training: ${esc(missing.join(', '))}</p>`:''}${rehab.length?`<div class="notice"><b>Zuerst: vom Physio</b><ul class="intro-list">${rehab.map(r=>`<li>${esc(r.name)} · ${r.n} × ${esc(r.reps)}</li>`).join('')}</ul></div>`:''}${paused.length?`<div class="notice notice-warn"><b>Pausiert (${esc(injuryRegionLabel(injury))})</b><ul class="intro-list">${paused.map(n=>`<li><s>${esc(n)}</s></li>`).join('')}</ul></div>`:''}${injury?'<p class="hint">Tut eine Übung weh, beende sie. Pausierte Übungen kannst du im Plan einzeln freigeben, wenn Arzt oder Physio zugestimmt haben.</p>':''}
+ el('introAdvice').innerHTML=`${ampelHTML()}${pauseReasonLine()}${currentPause(db,setupProfile,today())?.reason==='krank'?'<p class="notice">Erst trainieren, wenn du wieder fit bist. Beginne locker. Bei Fieber oder wenn du unsicher bist, frag vorher eine Ärztin oder einen Arzt.</p>':''}${switchHint?`<p class="notice">${esc(switchHint)}</p>`:''}${stallNotes.length?`<div class="notice"><ul class="intro-list">${stallNotes.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}${seasonIntroLines(today()).map(l=>`<p class="hint">${esc(l)}</p>`).join('')}<p class="hint">${exercises.length} ${exercises.length===1?'Übung':'Übungen'} · zuerst: <strong>${esc(rehab[0]?.name||first.name)}</strong></p>${phaseLines.length?`<div class="notice"><ul class="intro-list">${phaseLines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}${missing.length?`<p class="notice notice-warn">Ausrüstung fehlt, nicht im Training: ${esc(missing.join(', '))}</p>`:''}${rehab.length?`<div class="notice"><b>Zuerst: vom Physio</b><ul class="intro-list">${rehab.map(r=>`<li>${esc(r.name)} · ${r.n} × ${esc(r.reps)}</li>`).join('')}</ul></div>`:''}${paused.length?`<div class="notice notice-warn"><b>Pausiert (${esc(injuryRegionLabel(injury))})</b><ul class="intro-list">${paused.map(n=>`<li><s>${esc(n)}</s></li>`).join('')}</ul></div>`:''}${injury?'<p class="hint">Tut eine Übung weh, beende sie. Pausierte Übungen kannst du im Plan einzeln freigeben, wenn Arzt oder Physio zugestimmt haben.</p>':''}
  <div class="intro-advice"><strong>↗ ${esc(advice.title)}</strong><p>${esc(advice.detail)}</p></div>
  <details class="intro-other"><summary>Hinweise zu allen ${exercises.length} Übungen ansehen</summary><div>${exercises.map(x=>{const a=p3Evaluate({name:x.name,target:x.reps,sets:[]},db);return `<article><strong>${esc(x.name)}</strong><div class="hint">${esc(a.title)} · ${esc(a.detail)}</div></article>`}).join('')}</div></details>`;
  el('programIntro').showModal();
@@ -635,7 +721,7 @@ async function beginProgramIntro(){
  if(!usable.length&&!rehab.length){alert('Für diesen Plan bleibt keine Übung übrig: Ausrüstung fehlt oder Übungen sind pausiert.');return}
  if(hasDraft()){if(!confirm('Vorlage '+name+' starten? Der vorherige Entwurf wird zur Wiederherstellung gesichert.'))return;await saveDraft();await archiveDraft()}
  closeProgramIntro();resetForm();trainingPlanId=customPlans.some(p=>p.id===name)?name:null;el('type').value='kraft';el('title').value=visiblePlanTitle(name);
- draft=[...rehab.map(r=>({name:r.name,target:r.reps,done:false,rehab:true,sets:Array.from({length:Math.max(1,Math.min(10,Number(r.n)||2))},()=>({kg:'',reps:'',rir:'',done:false}))})),...usable.map(x=>withSuggestion(phaseExercise(x,phaseInfo(setupProfile,deloadPlan,db,today()))))];
+ draft=[...rehab.map(r=>({name:r.name,target:r.reps,done:false,rehab:true,sets:Array.from({length:Math.max(1,Math.min(10,Number(r.n)||2))},()=>({kg:'',reps:'',rir:'',done:false}))})),...usable.map(x=>A360.readiness.applyLight(withSuggestion(phaseExercise(x,phaseInfo(setupProfile,deloadPlan,db,today()))),readinessChoice()))];
  currentExerciseIndex=0;startSessionClock();renderType();renderExercises();await saveDraft();show('train');notify('Training gestartet')
 }
 async function startCardio(){
@@ -747,7 +833,7 @@ function e1rmEntries(name,sessions){
   if(s.type!=='kraft')continue;
   let best=null;
   for(const e of s.exercises||[]){
-   if(String(e.name||'').trim().toLowerCase()!==key||e.swappedFrom)continue;
+   if(String(e.name||'').trim().toLowerCase()!==key||e.swappedFrom||e.light)continue;
    for(const st of e.sets||[]){
     if(!isWorkSet(st)||st.done!==true)continue;
     const kg=_kgNum(st.kg),reps=_kgNum(st.reps),rir=String(st.rir??'').trim()===''?0:_kgNum(st.rir);
@@ -782,7 +868,7 @@ function p3Evaluate(exercise,sessions){
  if(/explosiv|plyometr|carry|farmer|sprint|sprung/i.test(name))return {title:'Keine automatische Progression',detail:'Explosive Übungen und Carries werden nicht mit der Wiederholungs-Progressionsregel gesteuert.'};
  const target=p3Target(exercise.target);
  if(!target)return {title:'Keine automatische Progression',detail:'Für diese Übung ist kein eindeutig auswertbarer Wiederholungsbereich hinterlegt (z. B. explosive Übung, Carry oder Distanzziel).'};
- const matched=sessions.filter(countsAsStrength).slice().sort(sortDate).flatMap(s=>(s.exercises||[]).filter(e=>String(e.name||'').trim().toLowerCase()===name&&!e.swappedFrom).map(e=>({date:s.date,sets:(e.sets||[]).filter(st=>isWorkSet(st)&&st.done===true)})).filter(e=>e.sets.length));
+ const matched=sessions.filter(countsAsStrength).slice().sort(sortDate).flatMap(s=>(s.exercises||[]).filter(e=>String(e.name||'').trim().toLowerCase()===name&&!e.swappedFrom&&!e.light).map(e=>({date:s.date,sets:(e.sets||[]).filter(st=>isWorkSet(st)&&st.done===true)})).filter(e=>e.sets.length));
  if(!matched.length)return {title:'Ausgangswert sammeln',detail:'Noch keine dokumentierte Vergleichseinheit für diese Übung.'};
  const latest=matched[0];
  const pauseGap=exerciseGapDays(String(exercise.name||''),today());
@@ -1293,7 +1379,7 @@ function renderLogs(){
 function editSession(id){const s=db.find(x=>x.id===id);if(!s)return;resetForm();editing=id;el('formTitle').textContent='Training bearbeiten';for(const k of ['date','type','title','duration','srpe','notes'])el(k).value=k==='title'?visiblePlanTitle(s[k]):(s[k]??'');draft=JSON.parse(JSON.stringify(s.exercises||[]));finishCheckin={energy:null,muscle:null,...(s.checkin||{})};sessionClock=null;warmup={enabled:true,minutes:5,notes:'',done:false,...(s.warmup||{})};draftBlock=s.block==='sport'?'sport':null;currentExerciseIndex=0;syncWarmup();if(s.cardio){for(const [k,v] of Object.entries(s.cardio)){if(el(k))el(k).value=v??''}}renderType();renderExercises();saveDraft();show('train')}
 async function removeSession(id){if(!confirm('Diese Trainingseinheit endgültig löschen?'))return;const prior=db;db=db.filter(s=>s.id!==id);if(!await persist()){db=prior;return;}try{await StorageV2.forgetSession(id)}catch(e){console.error(e)}renderLogs();notify('Eintrag gelöscht')}
 function appVersion(){try{const s=document.querySelector('script[src^="storage-v2.js"]');const v=s&&new URL(s.src,location.href).searchParams.get('v');return v||'unbekannt'}catch(e){return 'unbekannt'}}
-function exportData(){const payload={app:'Athletik2027',version:2,schemaVersion:A360.backup.SCHEMA_VERSION,appVersion:appVersion(),exported:new Date().toISOString(),sessions:db,healthMarkers:healthMarkers,readinessEntries:readinessEntries,deloadPlan:deloadPlan,customExercises:customExercises,customPlans:customPlans,setupProfile:setupProfile,nutrition:nutrition};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`athletik360-${self.A360_BUILD&&self.A360_BUILD.channel==='test'?'TEST-':''}backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);backupMarkExported()}
+function exportData(){const payload={app:'Athletik2027',version:2,schemaVersion:A360.backup.SCHEMA_VERSION,appVersion:appVersion(),exported:new Date().toISOString(),sessions:db,healthMarkers:healthMarkers,readinessEntries:readinessEntries,deloadPlan:deloadPlan,customExercises:customExercises,customPlans:customPlans,enduranceWeek:enduranceWeek,setupProfile:setupProfile,nutrition:nutrition};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`athletik360-${self.A360_BUILD&&self.A360_BUILD.channel==='test'?'TEST-':''}backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);backupMarkExported()}
 // Stufe 1: dauerhafte Speicherung anfragen, Erinnerung etwa alle 2 Wochen, Export mit einem Klick.
 let backupInfo={};
 // Stufe 1: Startdatum für Profile ohne phaseStart (z. B. aus der Version vom 16.11.). Ohne Antwort bleibt das Training ohne automatische Anpassungen.
@@ -1319,12 +1405,12 @@ function renderBackup(){const c=el('backupCard'),ps=el('persistStatus'),i=backup
  if(!c)return;const due=A360.backup.exportDue(i,today(),db.length>0||healthMarkers.length>0);c.hidden=!due;if(!due){c.innerHTML='';return}
  c.innerHTML='<b>Sichere deine Daten</b><p class="hint">Deine Daten liegen nur in diesem Browser. Sichere sie etwa alle 2 Wochen als Datei. '+last+'</p>'+(warn?'<p class="hint">'+warn+'</p>':'')+'<details class="backup-why"><summary>Wohin mit der Datei?</summary><p class="hint">Zum Beispiel in deine Cloud oder per Mail an dich.</p></details><div class="row"><button type="button" class="primary" onclick="exportData()">Jetzt sichern</button><button type="button" onclick="backupSnooze()">Später</button></div>'}
 async function importData(ev){let file=ev.target.files?.[0];if(!file)return;try{let j=JSON.parse(await file.text());if(j.app!=='Athletik2027'||!Array.isArray(j.sessions)||!j.sessions.every(s=>typeof s.id==='string'&&typeof s.date==='string'&&typeof s.title==='string'))throw Error('Ungültiges Backup');{const chk=A360.backup.importCheck(j);if(!chk.ok){alert(chk.message);return}}if(!confirm(`${j.sessions.length} Einträge importieren? Deine jetzigen ${db.length} Einträge werden ersetzt.`))return;
- await StorageV2.snapshot('pre-import',{sessions:db,markers:healthMarkers,readinessEntries,deloadPlan,customExercises,customPlans,setupProfile,nutrition});
+ await StorageV2.snapshot('pre-import',{sessions:db,markers:healthMarkers,readinessEntries,deloadPlan,customExercises,customPlans,enduranceWeek,setupProfile,nutrition});
  const nextMarkers=Array.isArray(j.healthMarkers)?j.healthMarkers.filter(m=>/^\d{4}-\d\d-\d\d$/.test(m.date||'')):healthMarkers;
  const incomingReadiness=Array.isArray(j.readinessEntries)?j.readinessEntries.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x?.date||'')):readinessEntries;
  const incomingDeload=j.deloadPlan&&typeof j.deloadPlan==='object'?{...deloadPlan,...j.deloadPlan,applySets:j.deloadPlan.applySets===true,retest:j.deloadPlan.retest===true}:deloadPlan;
- const nextNutrition=j.nutrition&&typeof j.nutrition==='object'&&!Array.isArray(j.nutrition)?j.nutrition:nutrition;const nextExercises=Array.isArray(j.customExercises)?sanitizeExerciseList(j.customExercises):customExercises;const nextPlans=Array.isArray(j.customPlans)?sanitizePlanList(j.customPlans):customPlans;const nextSetup=j.setupProfile&&typeof j.setupProfile==='object'?j.setupProfile:(j.sessions.length||nextPlans.length?{version:1,goal:'Nicht festgelegt',mode:'existing'}:setupProfile);
- await StorageV2.putMany({sessions:j.sessions,markers:nextMarkers,readiness:incomingReadiness,deloadPlan:incomingDeload,customExercises:nextExercises,customPlans:nextPlans,setupProfile:nextSetup,...(nextNutrition?{nutrition:nextNutrition}:{})});nutrition=nextNutrition;dataVersion++;customExercises=nextExercises;customPlans=nextPlans;setupProfile=normalizeSetupProfile(nextSetup);
+ const nextNutrition=j.nutrition&&typeof j.nutrition==='object'&&!Array.isArray(j.nutrition)?j.nutrition:nutrition;const nextExercises=Array.isArray(j.customExercises)?sanitizeExerciseList(j.customExercises):customExercises;const nextPlans=Array.isArray(j.customPlans)?sanitizePlanList(j.customPlans):customPlans;const nextEw=sanitizeEnduranceWeek(j.enduranceWeek);const nextSetup=j.setupProfile&&typeof j.setupProfile==='object'?j.setupProfile:(j.sessions.length||nextPlans.length?{version:1,goal:'Nicht festgelegt',mode:'existing'}:setupProfile);
+ await StorageV2.putMany({sessions:j.sessions,markers:nextMarkers,readiness:incomingReadiness,deloadPlan:incomingDeload,customExercises:nextExercises,customPlans:nextPlans,enduranceWeek:nextEw,setupProfile:nextSetup,...(nextNutrition?{nutrition:nextNutrition}:{})});nutrition=nextNutrition;dataVersion++;customExercises=nextExercises;customPlans=nextPlans;enduranceWeek=nextEw;renderEnduranceWeek();setupProfile=normalizeSetupProfile(nextSetup);
  db=j.sessions;healthMarkers=nextMarkers;readinessEntries=incomingReadiness;deloadPlan=incomingDeload;await migrateBuiltinTemplates(true);show('home');el('setupWizard').hidden=true;notify('Backup importiert')}catch(e){alert('Import fehlgeschlagen: '+e.message)}finally{ev.target.value=''}}
 
 // Garmin-JSON-Import: Dateien werden ausschließlich im Browser des Nutzers verarbeitet.
@@ -1489,7 +1575,7 @@ function numericValue(x){if(x===null||x===undefined||x==='')return null;const n=
 function pretty(n,d=1){return n===null||n===undefined||!Number.isFinite(Number(n))?'-':Number(n).toLocaleString('de-DE',{maximumFractionDigits:d})}
 function monday(iso){const d=new Date(iso+'T12:00:00');if(!Number.isFinite(d.getTime()))return iso;d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function analysisWithin(date){const v=el('analysisPeriod')?.value||'all';if(v==='all')return true;const d=new Date(date+'T12:00:00').getTime();const since=Date.now()-Number(v)*86400000;return d>=since&&d<=Date.now()+86400000}
-function exerciseData(){const out=[];db.filter(s=>s.type==='kraft'&&analysisWithin(s.date)).forEach(session=>{(session.exercises||[]).forEach(e=>{const name=(e.name||'').trim();if(!name||e.swappedFrom)return;let maxWeight=null,maxE1RM=null,volume=0,valid=0;for(const set of (e.sets||[]).filter(isWorkSet)){
+function exerciseData(){const out=[];db.filter(s=>s.type==='kraft'&&analysisWithin(s.date)).forEach(session=>{(session.exercises||[]).forEach(e=>{const name=(e.name||'').trim();if(!name||e.swappedFrom||e.light)return;let maxWeight=null,maxE1RM=null,volume=0,valid=0;for(const set of (e.sets||[]).filter(isWorkSet)){
  const kg=numericValue(set.kg),reps=numericValue(set.reps);
  if(set.done!==true||kg===null||kg<0||kg>600||reps===null||!Number.isInteger(reps)||reps<1||reps>50)continue;
  valid++;maxWeight=Math.max(maxWeight??0,kg);volume+=kg*reps;
@@ -1804,6 +1890,14 @@ function visiblePlanTitle(name){return customPlans.find(p=>p.id===name)?.name||n
 function planNameHint(p){const same=customPlans.filter(x=>x.name.toLocaleLowerCase('de')===p.name.toLocaleLowerCase('de'));if(same.length<=1)return '';const position=same.findIndex(x=>x.id===p.id)+1;return ` · Variante ${position} von ${same.length}`}
 async function persistPersonalization(opts){try{await StorageV2.putMany({customExercises,customPlans});dataVersion++;return true}catch(e){if(!opts?.quiet)alert('Pläne und Übungen konnten nicht gespeichert werden: '+e.message);return false}}
 // Regel 10: Stand vor einer Änderung an Plänen oder eigenen Übungen. Scheitert das Speichern, gehen Speicher und Anzeige auf diesen Stand zurück.
+// Paket B: Ausdauer-Wochenplan. Eigene Liste, nur mit Einwilligung gespeichert, in Export und Import.
+let enduranceWeek=[];
+const EW_KIND={rad:'Rad',lauf:'Lauf',schwimmen:'Schwimmen',ausdauer:'Andere Ausdauer'},EW_MAX=14;
+function sanitizeEnduranceWeek(list){return (Array.isArray(list)?list:[]).map(e=>e&&typeof e==='object'?{day:Number(e.day),kind:e.kind,minutes:Number(e.minutes),srpe:Number.isInteger(Number(e.srpe))&&Number(e.srpe)>=1&&Number(e.srpe)<=10?Number(e.srpe):5}:null).filter(e=>e&&A360.dayneed.validEntry(e)).slice(0,EW_MAX)}
+function renderEnduranceWeek(){const d=el('enduranceWeekList');if(!d)return;if(!enduranceWeek.length){d.innerHTML='<p class="hint">Noch keine Ausdauereinheiten geplant.</p>';return}d.innerHTML=enduranceWeek.map((e,i)=>`<div class="row space"><span>${esc(A360.workouts.DAYS[e.day])} · ${esc(EW_KIND[e.kind]||e.kind)} · ${e.minutes} Minuten · Anstrengung ${e.srpe}</span><button type="button" onclick="enduranceWeekRemove(${i})">Entfernen</button></div>`).join('')}
+async function enduranceWeekSave(next){if(!consentValid(consentRecord))return false;const prev=enduranceWeek;enduranceWeek=next;try{await StorageV2.put('enduranceWeek',next);dataVersion++;renderEnduranceWeek();if(typeof renderNutrition==='function')renderNutrition();return true}catch(e){enduranceWeek=prev;renderEnduranceWeek();alert(SAVE_FAILED);return false}}
+async function enduranceWeekAdd(){const err=el('ewErr');err.textContent='';const min=Number(el('ewMin').value),eff=Number(el('ewEffort').value);if(!Number.isInteger(min)||min<10||min>600){err.textContent='Bitte eine Dauer von 10 bis 600 Minuten eintragen.';return}if(!Number.isInteger(eff)||eff<1||eff>10){err.textContent='Bitte eine Anstrengung 1 bis 10 eintragen.';return}if(enduranceWeek.length>=EW_MAX){err.textContent='Höchstens 14 Einträge.';return}const e={day:Number(el('ewDay').value),kind:el('ewKind').value,minutes:min,srpe:eff};if(!A360.dayneed.validEntry(e))return;const next=enduranceWeek.concat([e]).sort((a,b)=>a.day-b.day);await enduranceWeekSave(next)}
+async function enduranceWeekRemove(i){if(!enduranceWeek[i])return;await enduranceWeekSave(enduranceWeek.filter((_,k)=>k!==i))}
 function personalSnap(){return {plans:structuredClone(customPlans),ex:structuredClone(customExercises),active:activePlanId,editor:el('planEditor').hidden}}
 async function persistOrRevert(snap){if(await persistPersonalization({quiet:true}))return true;customPlans=snap.plans;customExercises=snap.ex;activePlanId=snap.active;el('planEditor').hidden=snap.editor;renderPlans();renderLibrary();if(typeof renderPlanPicker==='function')renderPlanPicker();alert(SAVE_FAILED);return false}
 function activeCustomPlans(){return A360.workouts.activePlans(customPlans,setupProfile&&setupProfile.activeProgram)}
@@ -1818,7 +1912,7 @@ function renderPlans(){const div=el('myPlanList');if(!div)return;if(!customPlans
  const none=open.filter(([p])=>!p.program);if(none.length)h+=group('Ohne Programm',none,false);
  if(!open.length)h+='<p class="hint">Alle Pläne sind archiviert. Stelle einen Plan aus dem Archiv wieder her oder lege einen neuen an.</p>';
  if(arch.length)h+=`<details class="plan-archive"><summary>Archiv (${arch.length})</summary><div class="plan-list">${arch.map(([p,i])=>planTileHTML(p,i)).join('')}</div></details>`;
- div.innerHTML=h;if(activePlanId)renderPlanEditor()}
+ div.innerHTML=h;renderEnduranceWeek();if(activePlanId)renderPlanEditor()}
 async function setActiveProgram(name){if(!setupProfile)return;const prev=setupProfile,next={...setupProfile,activeProgram:name||null};try{await StorageV2.put('setupProfile',next);setupProfile=next;dataVersion++}catch(e){setupProfile=prev;alert('Konnte nicht gespeichert werden: '+e.message);return}renderPlans()}
 // ↑/↓ tauschen mit dem nächsten Plan derselben sichtbaren Gruppe (gleicher Archiv-Status, gleiches Programm).
 function planNeighbor(i,dir){const p=customPlans[i];if(!p)return -1;for(let j=i+dir;j>=0&&j<customPlans.length;j+=dir){const q=customPlans[j];if(!!q.archived===!!p.archived&&(p.archived||(q.program||'')===(p.program||'')))return j}return -1}
@@ -2203,7 +2297,7 @@ function renderSportBlockCard(){
  box.hidden=false;
  if(st.endurance){box.innerHTML=st.off?`<h3>Ausdauer</h3><p class="sb-off">${esc(st.off)}</p>${notes}`:`<h3>Ausdauer</h3><p class="hint">${esc(A360.sportblock.TEXT.enduranceIntro)}</p>${notes}<button type="button" class="primary full" onclick="startEnduranceBlock()">Ausdauereinheit eintragen</button><button type="button" class="full" onclick="startEnduranceBlock(true)">Ausdauereinheit nachtragen</button>`;return}
  const settings=`<details class="advanced-controls"${wasOpen?' open':''}><summary>Einstellungen</summary>${opts}</details>`;
- box.innerHTML=st.off?`<h3>Sportblock</h3><p class="sb-off">${esc(st.off)}</p>${notes}${st.off===A360.sportblock.TEXT.empty?settings:''}`:`<h3>Sportblock zuerst</h3><p class="hint">Kurz vor dem Krafttraining, als eigene Einheit.</p><ul class="sb-list">${st.exercises.map(x=>`<li>${esc(x.name)} · ${x.sets} × ${esc(x.reps)}</li>`).join('')}</ul>${notes}<details class="advanced-controls"${wasOpen?' open':''}><summary>Einstellungen</summary>${opts}</details><button type="button" class="primary full" onclick="startSportBlock()">Sportblock starten</button>`;
+ box.innerHTML=st.off?`<h3>Sportblock</h3><p class="sb-off">${esc(st.off)}</p>${notes}${st.off===A360.sportblock.TEXT.empty?settings:''}`:`<h3>Sportblock zuerst</h3><p class="hint">Kurz vor dem Krafttraining, als eigene Einheit.</p>${sportAmpelNote()}<ul class="sb-list">${st.exercises.map(x=>`<li>${esc(x.name)} · ${x.sets} × ${esc(x.reps)}</li>`).join('')}</ul>${notes}<details class="advanced-controls"${wasOpen?' open':''}><summary>Einstellungen</summary>${opts}</details><button type="button" class="primary full" onclick="startSportBlock()">Sportblock starten</button>`;
 }
 async function sportBlockSet(key,val){
  if(!setupProfile?.sport)return;const next={...setupProfile,sport:{...setupProfile.sport,[key]:!!val}};
@@ -2212,6 +2306,7 @@ async function sportBlockSet(key,val){
 }
 async function startSportBlock(){
  const st=sportBlockState();if(!st||st.off||!st.exercises.length)return;
+ if(checkGateNeeded(today())){checkGateOpen({kind:'sport'});return}
  if(hasDraft()){if(!confirm('Sportblock beginnen? Der bisherige Entwurf bleibt über „Wiederherstellen“ verfügbar.'))return;await saveDraft();await archiveDraft()}
  resetForm();el('type').value='sonstiges';el('title').value='Sportblock';draftBlock='sport';
  draft=st.exercises.map(x=>({name:x.name,target:x.reps,done:false,block:'sport',sets:Array.from({length:x.sets},()=>({kg:'',reps:/^\d+$/.test(x.reps)?x.reps:'',rir:'',done:false}))}));
@@ -2241,7 +2336,7 @@ function renderMainCard(){
   <div class="main-two"><button type="button" onclick="show('plans')">Anderer Plan</button><button type="button" onclick="startCardio()">Cardio</button></div>`;
  }else{
   box.innerHTML=`<span class="main-label">NOCH KEIN PLAN</span><h2>Lass uns deinen Plan finden</h2><p>Sechs kurze Fragen zu Ziel, Sportart, Erfahrung, Ort, Tagen und Gesundheit. Danach bekommst du passende Beispielpläne.</p>${st.allArchived?'<p class="hint">Alle Pläne sind archiviert. Du findest sie unter Pläne › Archiv.</p>':''}
-  <button type="button" class="primary main-btn" onclick="setupOpen('goal')">Plan erstellen</button><button type="button" class="main-second" onclick="startCardio()">Cardio eintragen</button>`;
+  <button type="button" class="primary main-btn" onclick="setupOpen('health')">Plan erstellen</button><button type="button" class="main-second" onclick="startCardio()">Cardio eintragen</button>`;
  }
  renderPlansCard();
 }
@@ -2256,7 +2351,7 @@ function renderPlansCard(){
 }
 function renderHomeReadinessNote(){
  const box=el('homeReadinessNote');if(!box)return;
- const entry=precheckFor(today()),a=entry?assessReadiness(entry,readinessEntries):null;
+ const entry=precheckFor(today()),a=entry?assessReadiness(entry,readinessEntries,readinessOpts()):null;
  const n=A360.regeneration.shortSleepDays(readinessEntries,today());
  box.innerHTML=(a?.caution?`<div class="notice notice-warn"><b>Tages-Check:</b> ${esc(a.status)}. Du kannst Sätze oder Lasten im Training reduzieren.</div>`:'')+(A360.regeneration.sleepHint(readinessEntries,today())?`<div class="notice notice-warn" id="sleepHint">${esc(`An ${n} der letzten 7 Tage hast du weniger als 7 Stunden geschlafen. Wenig Schlaf kann die Erholung erschweren. Plane, wenn möglich, mehr Schlaf ein. Das ist keine Diagnose.`)}</div>`:'');
 }
@@ -2306,7 +2401,7 @@ function renderSeasonLine(){
  box.hidden=!lines.length;box.innerHTML=lines.map(l=>`<p>${esc(l)}</p>`).join('');
 }
 function renderHome(){
- const t=today();
+ const t=today();renderWeeklyCard();renderAnalysisCard();
  el('homeDate').textContent=new Date(t+'T12:00:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
  renderMainCard();
  renderSeasonLine();
@@ -2356,7 +2451,10 @@ async function consentDeleteAll(){
 function progressProtected(cx){return A360.energyRules.protectedView(cx)}
 // Ernährung: Karte, Formular und Speichern (Rechnung steckt in A360.context, Texte in A360.nutritionUI).
 function nutritionPlanned(){const t=today(),id=A360.workouts.todayPick(activeCustomPlans(),db,t);if(id===null||id===undefined)return null;const p=customPlans.find(x=>x.id===id);return{planId:id,name:p?p.name:'',minutes:A360.load.usualMinutes(db,id),strengthOnly:true}}
-function nutritionCtx(){return A360.context.get({nutrition,setupProfile,consent:consentRecord,markers:healthMarkers,sessions:db,planned:nutritionPlanned(),injuryActive:!!activeInjury(setupProfile)},today(),dataVersion)}
+// Paket A LE1: Zeichen aus Check und Re-Test für den Hinweis „zu wenig Energie“ (dieselbe Ampel und derselbe Re-Test wie sonst, Regel 8).
+// Die Ampel zählt hier ohne Warnzeichen-Option: Warnzeichen sind ein eigenes Zeichen und sollen nicht doppelt zählen (und readinessOpts liest diesen Kontext).
+function lowEnergyInput(t){let badDays=0,strengthDrop=false;try{badDays=ampelBadDays(_isoShift(t,-13),t)}catch(e){console.error(e)}try{strengthDrop=A360.regeneration.retestTrigger(r3Retests(),t)}catch(e){console.error(e)}return {badDays,strengthDrop}}
+function nutritionCtx(){const t=today();return A360.context.get({nutrition,setupProfile,consent:consentRecord,markers:healthMarkers,sessions:db,planned:nutritionPlanned(),enduranceWeek,plans:activeCustomPlans(),injuryActive:!!activeInjury(setupProfile),lowEnergy:lowEnergyInput(t)},t,dataVersion)}
 let gainSyncBusy=false;
 // gain folgt dem Energiemodus: im Überschuss anlegen oder wieder aktivieren, sonst als inaktiv markieren (nie löschen). Bei Fehler nichts schreiben. Schreibt nur bei Änderung (danach liefert syncGain null).
 async function nutritionSyncGain(cx){if(gainSyncBusy||!nutrition||!cx)return;let next=null;if(cx.energy){let prot;try{prot=A360.energyRules.protectedGroup(cx.safety)}catch(e){console.error(e);return}const g=A360.nutritionUI.syncGain(nutrition,cx.energy.mode,today(),prot);next=A360.nutritionUI.syncWeightLoss(g||nutrition,cx.energy.mode,today())||g}/* S1h: Formel vor S1h einmal festhalten (Variante a). */next=A360.nutritionUI.syncBmrMethod(next||nutrition,today())||next;if(!next)return;gainSyncBusy=true;try{await StorageV2.put('nutrition',next);nutrition=next;dataVersion++;renderNutrition()}catch(e){console.error(e)}finally{gainSyncBusy=false}}
@@ -2370,12 +2468,13 @@ async function nutritionPut(next){try{await StorageV2.put('nutrition',next);nutr
 async function nutritionSave(){const r=A360.nutritionUI.readForm(el('nutritionForm'),nutrition,today(),{goal:setupProfile&&setupProfile.goal});if(!r.ok){el('nutriErr').textContent=r.error;return}/* S1i: Formelwechsel beim Neuspeichern geglättet */const v=A360.context.bridgeForSave({setupProfile,consent:consentRecord,markers:healthMarkers,sessions:db,planned:nutritionPlanned(),injuryActive:!!activeInjury(setupProfile)},nutrition,r.value,today());if(await nutritionPut(v)){nutritionClose();notify('Gespeichert')}}
 let nutritionBusy=false;
 async function nutritionAccept(ruleId){if(nutritionBusy)return;nutritionBusy=true;try{await nutritionAcceptRun(ruleId)}finally{nutritionBusy=false}}
-async function nutritionAcceptRun(ruleId){{const fr=nutritionRecs(nutritionCtx()).find(x=>x.id===ruleId&&x.action&&(x.action.type==='bmrMethod'||x.action.type==='bmrOffset'));if(fr){const n=A360.nutritionUI.acceptMethod(nutrition,fr,today());if(n)await nutritionPut(n);return}}const rec=nutritionRecs(nutritionCtx()).find(x=>x.id===ruleId&&x.action&&x.action.type==='adjustKcal');if(!rec||!nutrition)return;const tgt=rec.action.target==='maintain'?'maintain':null,key=tgt||(ruleId==='E6g'?'gain':'weightLoss');let o=nutrition[key];if(tgt){const since=nutrition.weightLoss?.since;if(!since)return;if(!o||o.since!==since)o={since,adjustKcal:0}}if(!o)return;const delta=rec.action.delta,cx=nutritionCtx(),next={...o,adjustKcal:A360.nutritionUI.acceptAdjust(o,key,delta,cx&&cx.energy&&cx.energy.tdee),adjustedAt:today()};await nutritionPut(A360.nutritionUI.recordDecision({...nutrition,[key]:next},{date:today(),ruleId,text:rec.text,delta,status:'accepted',prevAdjustedAt:o.adjustedAt,prevAdjustKcal:Number.isFinite(o.adjustKcal)?o.adjustKcal:0,since:o.since,target:tgt}))}
+async function nutritionAcceptRun(ruleId){{const dr=nutritionRecs(nutritionCtx()).find(x=>x.id===ruleId&&x.action&&x.action.type==='dayPlan');if(dr){if(!nutrition||!consentValid(consentRecord))return;const n=A360.nutritionUI.acceptDayPlan(nutrition,dr,today());if(n)await nutritionPut(n);return}}{const fr=nutritionRecs(nutritionCtx()).find(x=>x.id===ruleId&&x.action&&(x.action.type==='bmrMethod'||x.action.type==='bmrOffset'));if(fr){const n=A360.nutritionUI.acceptMethod(nutrition,fr,today());if(n)await nutritionPut(n);return}}const rec=nutritionRecs(nutritionCtx()).find(x=>x.id===ruleId&&x.action&&x.action.type==='adjustKcal');if(!rec||!nutrition)return;const tgt=rec.action.target==='maintain'?'maintain':null,key=tgt||(ruleId==='E6g'?'gain':'weightLoss');let o=nutrition[key];if(tgt){const since=nutrition.weightLoss?.since;if(!since)return;if(!o||o.since!==since)o={since,adjustKcal:0}}if(!o)return;const delta=rec.action.delta,cx=nutritionCtx(),next={...o,adjustKcal:A360.nutritionUI.acceptAdjust(o,key,delta,cx&&cx.energy&&cx.energy.tdee),adjustedAt:today()};await nutritionPut(A360.nutritionUI.recordDecision({...nutrition,[key]:next},{date:today(),ruleId,text:rec.text,delta,status:'accepted',prevAdjustedAt:o.adjustedAt,prevAdjustKcal:Number.isFinite(o.adjustKcal)?o.adjustKcal:0,since:o.since,target:tgt}))}
 async function nutritionDismiss(ruleId){if(nutritionBusy)return;nutritionBusy=true;try{await nutritionDismissRun(ruleId)}finally{nutritionBusy=false}}
-async function nutritionDismissRun(ruleId){if(!nutrition)return;const rec=nutritionRecs(nutritionCtx()).find(x=>x.id===ruleId),withKcal=rec&&rec.action&&rec.action.type==='adjustKcal',withMethod=rec&&rec.action&&(rec.action.type==='bmrMethod'||rec.action.type==='bmrOffset'),n={...nutrition,dismissed:{...(nutrition.dismissed||{}),[ruleId]:today()}};await nutritionPut(withKcal?A360.nutritionUI.recordDecision(n,{date:today(),ruleId,text:rec.text,delta:rec.action.delta,status:'dismissed'}):withMethod?A360.nutritionUI.recordDecision(n,{date:today(),ruleId,text:rec.text,status:'dismissed',method:rec.action.method,prevMethod:rec.action.method?nutrition.bmrMethod:undefined,offset:rec.action.offset}):n)}
+async function nutritionDismissRun(ruleId){if(!nutrition)return;const rec=nutritionRecs(nutritionCtx()).find(x=>x.id===ruleId),withKcal=rec&&rec.action&&rec.action.type==='adjustKcal',withMethod=rec&&rec.action&&(rec.action.type==='bmrMethod'||rec.action.type==='bmrOffset'),withDayPlan=rec&&rec.action&&rec.action.type==='dayPlan',n={...nutrition,dismissed:{...(nutrition.dismissed||{}),[ruleId]:today()}};await nutritionPut(withKcal?A360.nutritionUI.recordDecision(n,{date:today(),ruleId,text:rec.text,delta:rec.action.delta,status:'dismissed'}):withDayPlan?A360.nutritionUI.recordDecision(n,{date:today(),ruleId,text:rec.text,status:'dismissed'}):withMethod?A360.nutritionUI.recordDecision(n,{date:today(),ruleId,text:rec.text,status:'dismissed',method:rec.action.method,prevMethod:rec.action.method?nutrition.bmrMethod:undefined,offset:rec.action.offset}):n)}
 async function nutritionUndo(){if(!nutrition)return;const next=A360.nutritionUI.undoDecision(nutrition,today());if(next)await nutritionPut(next)}
 let setupState={screen:'entry',answers:null,healthOnly:false,examples:[],shown:null};
-const SETUP_STEPS=['goal','sport','experience','location','days','blocks','health'];
+const SETUP_PREG_HYP='Bei Schwangerschaft gelten die Vorgaben von Kraft und Fitness mit 15 bis 20 Wiederholungen.';
+const SETUP_STEPS=['health','body','goal','sport','experience','location','days','blocks'];
 const SETUP_BLOCKS=[[5,'4 Wochen + 1 Woche Deload'],[4,'3 Wochen + 1 Woche Deload'],[0,'Nein, ohne Blöcke']];
 const SETUP_GOALS=[['fitness','Kraft und Fitness','Stärker werden, fit bleiben, Alltag und Gesundheit'],['hypertrophy','Muskelaufbau','Mehr Muskelmasse, Training näher am Muskelversagen'],['sport','Athletik für meine Sportart','Ergänzung zu Volleyball, Fußball, Triathlon und mehr']];
 const SETUP_SPORTS=[['Volleyball','jump'],['Fußball','team'],['Triathlon','endurance'],['Laufen','endurance'],['Radfahren','endurance'],['Schwimmen','endurance'],['Andere','other']];
@@ -2404,6 +2503,7 @@ function setupValid(screen,a){
  if(screen==='days')return setupAllowedDays(a).includes(a.daysPerWeek);
  if(screen==='blocks')return [0,4,5].includes(a.blocks);
  if(screen==='health')return a.health.every(x=>x===true||x===false);
+ if(screen==='body')return a.body?a.body.ok===true:true;
  if(screen==='injury')return !setupNeedsInjury(a)||(a.injury.regions.length>0&&(!a.injury.regions.includes('other')||!!a.injury.other.trim())&&!!a.injury.cleared);
  return true;
 }
@@ -2428,14 +2528,17 @@ function setupSet(field,value){
 function setupNext(){
  const a=setupState.answers,i=SETUP_STEPS.indexOf(setupState.screen);
  if(i<0||!setupValid(setupState.screen,a)||i>=SETUP_STEPS.length-1)return;
+ if(setupState.screen==='health'&&setupNeedsInjury(a)){setupState.screen='injury';renderSetup();return}
  setupState.screen=SETUP_STEPS[i+1];renderSetup();
 }
 function setupGo(screen){if(!setupValid(setupState.screen,setupState.answers))return;setupState.screen=screen;renderSetup()}
 function setupBack(){
  const i=SETUP_STEPS.indexOf(setupState.screen);
- if(setupState.healthOnly){el('setupWizard').hidden=true;return}
- if(setupState.screen==='plans')setupState.screen=setupNeedsInjury(setupState.answers)?'injury':'health';
+ if(setupState.healthOnly||setupState.bodyOnly){el('setupWizard').hidden=true;return}
+ if(setupState.screen==='body')setupBodyKeep();
+ if(setupState.screen==='plans')setupState.screen='blocks';
  else if(setupState.screen==='injury')setupState.screen='health';
+ else if(setupState.screen==='body')setupState.screen=setupNeedsInjury(setupState.answers)?'injury':'health';
  else if(i<=0){if(setupProfile&&setupProfile.mode!=='explore'){el('setupWizard').hidden=true;return}setupState.screen='entry'}
  else setupState.screen=SETUP_STEPS[i-1];
  renderSetup();
@@ -2448,7 +2551,7 @@ function setupOpen(screen='entry'){
 function setupOpenHealth(){setupOpen('health');setupState.healthOnly=true;renderSetup()}
 function _sBtn(label,onclick,{on=false,cls='setup-chip',sub='',attrs=''}={}){return `<button type="button" class="${cls}" aria-pressed="${on}" onclick="${esc(onclick)}" ${attrs}>${sub?`<b>${esc(label)}</b><span>${esc(sub)}</span>`:esc(label)}</button>`}
 function _sLit(v){return JSON.stringify(v)}
-function _sHead(n){return `<div class="setup-top"><button type="button" class="setup-back" onclick="setupBack()">‹ Zurück</button><span>Schritt ${n} von 7</span></div><div class="setup-bar" aria-hidden="true"><div style="width:${Math.round(n/7*100)}%"></div></div>`}
+function _sHead(){const sc=setupState.screen==='injury'?'health':setupState.screen,n=SETUP_STEPS.indexOf(sc)+1,t=SETUP_STEPS.length;return `<div class="setup-top"><button type="button" class="setup-back" onclick="setupBack()">‹ Zurück</button><span>Schritt ${n} von ${t}</span></div><div class="setup-bar" aria-hidden="true"><div style="width:${Math.round(n/t*100)}%"></div></div>`}
 function _sQ(h,p){return `<h2 id="setupHeading" tabindex="-1">${esc(h)}</h2>${p?`<p class="hint">${esc(p)}</p>`:''}`}
 function _sNext(label='Weiter',fn='setupNext()'){return `<div class="setup-grow"></div><button type="button" id="setupNext" class="primary setup-main" onclick="${fn}" ${setupValid(setupState.screen,setupState.answers)?'':'disabled'}>${esc(label)}</button>`}
 function _sLabel(t){return `<div class="setup-label">${esc(t)}</div>`}
@@ -2501,12 +2604,12 @@ async function evDelete(){
 function setupScreenHTML(){
  const s=setupState.screen,a=setupState.answers;
  if(s==='entry')return `<div class="setup-brand">Athletik 360</div>${_sQ('Wie möchtest du anfangen?','Alles, was du einträgst, bleibt auf diesem Handy. Du kannst die Wahl später unter „Daten“ ändern.')}<div class="setup-grow"></div><div class="setup-choices">
-  ${_sBtn('Plan erstellen',"setupOpen('goal')",{cls:'setup-opt setup-opt-main',sub:'Sechs kurze Fragen, dann passende Beispielpläne'})}
+  ${_sBtn('Plan erstellen',"setupOpen('health')",{cls:'setup-opt setup-opt-main',sub:'Zuerst Gesundheit und Körper, dann Ziel und passende Beispielpläne'})}
   ${_sBtn('Backup übernehmen','setupBackup()',{cls:'setup-opt',sub:'JSON-Datei laden, zum Beispiel vom alten Handy. Trainings und Pläne sind danach sofort da.'})}
   ${_sBtn('Erst umsehen','setupExplore()',{cls:'setup-opt',sub:'Direkt zur Übersicht, ohne etwas festzulegen'})}${setupProfile?_sBtn('Zurück zur Übersicht','setupCloseEntry()',{cls:'setup-opt',sub:'Deine Angaben bleiben unverändert'}):''}</div><p class="setup-foot">Vor jedem Backup-Import sichert die App den aktuellen Stand.</p>`;
- if(s==='goal')return _sHead(1)+_sQ('Was ist dein Ziel?','Danach richten sich Wiederholungen, Pausen und wie nah du an dein Limit gehst.')+`<div class="setup-choices">${SETUP_GOALS.map(([v,l,sub])=>_sBtn(l,`setupSet('goal',${_sLit(v)})`,{on:a.goal===v,cls:'setup-opt',sub})).join('')}</div>`+_sNext();
+ if(s==='goal')return _sHead()+_sQ('Was ist dein Ziel?','Danach richten sich Wiederholungen, Pausen und wie nah du an dein Limit gehst.')+`<div class="setup-choices">${SETUP_GOALS.map(([v,l,sub])=>_sBtn(l,`setupSet('goal',${_sLit(v)})`,{on:a.goal===v,cls:'setup-opt',sub})).join('')}</div>`+(a.health[5]===true&&a.goal==='hypertrophy'?`<div class="setup-warn">${esc(SETUP_PREG_HYP)}</div>`:'')+_sNext();
  if(s==='sport'){
-  let b=_sHead(2)+_sQ('Betreibst du eine Sportart?')+`<div class="setup-row setup-2">${_sBtn('Nein',"setupSet('sportHas',false)",{on:a.sportHas===false})}${_sBtn('Ja',"setupSet('sportHas',true)",{on:a.sportHas===true})}</div>`;
+  let b=_sHead()+_sQ('Betreibst du eine Sportart?')+`<div class="setup-row setup-2">${_sBtn('Nein',"setupSet('sportHas',false)",{on:a.sportHas===false})}${_sBtn('Ja',"setupSet('sportHas',true)",{on:a.sportHas===true})}</div>`;
   if(a.goalNote)b+=`<p class="setup-note">Ohne Sportart gilt das Ziel Kraft und Fitness.</p>`;
   if(a.sportHas){
    b+=_sLabel('SPORTART')+`<div class="setup-row">${SETUP_SPORTS.map(([n])=>_sBtn(n,`setupSet('sport.name',${_sLit(n)})`,{on:a.sport.name===n})).join('')}</div>`;
@@ -2521,9 +2624,9 @@ function setupScreenHTML(){
   }
   return b+_sNext();
  }
- if(s==='experience')return _sHead(3)+_sQ('Wie viel Erfahrung hast du mit Krafttraining?')+`<div class="setup-choices">${SETUP_EXPERIENCE.map(([v,l,sub])=>_sBtn(l,`setupSet('experience',${_sLit(v)})`,{on:a.experience===v,cls:'setup-opt',sub})).join('')}</div>`+_sNext();
+ if(s==='experience')return _sHead()+_sQ('Wie viel Erfahrung hast du mit Krafttraining?')+`<div class="setup-choices">${SETUP_EXPERIENCE.map(([v,l,sub])=>_sBtn(l,`setupSet('experience',${_sLit(v)})`,{on:a.experience===v,cls:'setup-opt',sub})).join('')}</div>`+_sNext();
  if(s==='location'){
-  let b=_sHead(4)+_sQ('Wo trainierst du meistens?')+`<div class="setup-row setup-2">${_sBtn('Studio',"setupSet('location','studio')",{on:a.location==='studio',cls:'setup-big'})}${_sBtn('Zu Hause',"setupSet('location','home')",{on:a.location==='home',cls:'setup-big'})}</div>`;
+  let b=_sHead()+_sQ('Wo trainierst du meistens?')+`<div class="setup-row setup-2">${_sBtn('Studio',"setupSet('location','studio')",{on:a.location==='studio',cls:'setup-big'})}${_sBtn('Zu Hause',"setupSet('location','home')",{on:a.location==='home',cls:'setup-big'})}</div>`;
   if(a.location==='home'){
    b+=_sLabel('WAS HAST DU ZU HAUSE?')+`<div class="setup-box">${SETUP_EQUIPMENT.map(([k,l])=>`<label class="setup-check"><input type="checkbox" ${a.homeEquipment.includes(k)?'checked':''} onchange="${esc(`setupSet('equip',${_sLit(k)})`)}">${esc(l)}</label>`).join('')}</div><p class="hint">Körpergewicht ist immer dabei.</p>`;
    if(a.homeEquipment.includes('pullupBar'))b+=`<div class="setup-box"><b>Schaffst du mindestens 5 kontrollierte Klimmzüge?</b><div class="setup-row">${SETUP_PULLUP.map(([v,l])=>_sBtn(l,`setupSet('pullupLevel',${_sLit(v)})`,{on:a.pullupLevel===v})).join('')}</div></div>`;
@@ -2532,20 +2635,20 @@ function setupScreenHTML(){
  }
  if(s==='days'){
   const days=setupAllowedDays(a);
-  return _sHead(5)+_sQ('Wie oft pro Woche Krafttraining?','Mehr ist nicht automatisch besser. Wichtig ist, dass du es durchhältst.')+`<div class="setup-row setup-days">${days.map(d=>_sBtn(String(d),`setupSet('daysPerWeek',${d})`,{on:a.daysPerWeek===d,cls:'setup-big'})).join('')}</div>`+(days.includes(1)?`<p class="hint">„1“ ist in der Saison ein Erhaltungstraining.</p>`:a.sportHas?`<p class="hint">„1“ gibt es nur in der Saison deiner Sportart.</p>`:'')+_sNext();
+  return _sHead()+_sQ('Wie oft pro Woche Krafttraining?','Mehr ist nicht automatisch besser. Wichtig ist, dass du es durchhältst.')+`<div class="setup-row setup-days">${days.map(d=>_sBtn(String(d),`setupSet('daysPerWeek',${d})`,{on:a.daysPerWeek===d,cls:'setup-big'})).join('')}</div>`+(days.includes(1)?`<p class="hint">„1“ ist in der Saison ein Erhaltungstraining.</p>`:a.sportHas?`<p class="hint">„1“ gibt es nur in der Saison deiner Sportart.</p>`:'')+_sNext();
  }
- if(s==='blocks')return _sHead(6)+_sQ('Willst du in Trainingsblöcken trainieren?','Nach jedem Block kommt eine leichtere Woche (Deload). Danach testet die App, ob du stärker geworden bist.')+`<div class="setup-choices">${SETUP_BLOCKS.map(([v,l])=>_sBtn(l,`setupSet('blocks',${v})`,{on:a.blocks===v,cls:'setup-opt'})).join('')}</div>`+_sNext();
+ if(s==='blocks')return _sHead()+_sQ('Willst du in Trainingsblöcken trainieren?','Nach jedem Block kommt eine leichtere Woche (Deload). Danach testet die App, ob du stärker geworden bist.')+`<div class="setup-choices">${SETUP_BLOCKS.map(([v,l])=>_sBtn(l,`setupSet('blocks',${v})`,{on:a.blocks===v,cls:'setup-opt'})).join('')}</div>`+_sNext('Pläne anzeigen','setupShowPlans()');
  if(s==='health'){
   const only=i=>a.health.map((_,j)=>j===i);
-  let b=(setupState.healthOnly?`<div class="setup-top"><button type="button" class="setup-back" onclick="setupBack()">‹ Abbrechen</button></div>`:_sHead(7))+_sQ('Kurzer Check-up','Sechs Fragen, wie im Eingangsgespräch beim Trainer. Die Antworten bleiben auf diesem Handy.');
-  b+=HEALTH_QUESTIONS.map((q,i)=>`<div class="health-q"><div>${i+1}. ${esc(q)}</div><div class="setup-row">${_sBtn('Nein',`setupSet('health.${i}',false)`,{on:a.health[i]===false})}${_sBtn('Ja',`setupSet('health.${i}',true)`,{on:a.health[i]===true})}</div>${a.health[i]===true?`<div class="setup-warn">${esc(healthNotice({health:{answers:only(i)}},today()).text)}${(i===1||i===2)?'<br><b>Möchtest du trotzdem trainieren? Im nächsten Schritt wählst du die Stelle. Die App lässt dann Übungen weg, die sie belasten.</b>':''}</div>`:''}${i===5&&a.health[5]===true&&a.goal==='hypertrophy'?`<div class="setup-warn">Bei Schwangerschaft gelten die Vorgaben von Kraft und Fitness mit 15 bis 20 Wiederholungen.</div>`:''}</div>`).join('');
+  let b=(setupState.healthOnly?`<div class="setup-top"><button type="button" class="setup-back" onclick="setupBack()">‹ Abbrechen</button></div>`:_sHead())+_sQ('Kurzer Check-up','Sechs Fragen, wie im Eingangsgespräch beim Trainer. Die Antworten bleiben auf diesem Handy.');
+  b+=HEALTH_QUESTIONS.map((q,i)=>`<div class="health-q"><div>${i+1}. ${esc(q)}</div><div class="setup-row">${_sBtn('Nein',`setupSet('health.${i}',false)`,{on:a.health[i]===false})}${_sBtn('Ja',`setupSet('health.${i}',true)`,{on:a.health[i]===true})}</div>${a.health[i]===true?`<div class="setup-warn">${esc(healthNotice({health:{answers:only(i)}},today()).text)}${(i===1||i===2)?'<br><b>Möchtest du trotzdem trainieren? Im nächsten Schritt wählst du die Stelle. Die App lässt dann Übungen weg, die sie belasten.</b>':''}</div>`:''}${i===5&&a.health[5]===true&&a.goal==='hypertrophy'?`<div class="setup-warn">${esc(SETUP_PREG_HYP)}</div>`:''}</div>`).join('');
   b+=`<p class="setup-foot">Die App stellt keine Diagnose und gibt keine Freigabe. Dein Plan wird trotzdem angelegt.</p>`;
   if(setupNeedsInjury(a))return b+_sNext('Weiter: Stelle wählen',"setupGo('injury')");
-  return b+(setupState.healthOnly?_sNext('Speichern','setupSaveHealth()'):_sNext('Pläne anzeigen','setupShowPlans()'));
+  return b+(setupState.healthOnly?_sNext('Speichern','setupSaveHealth()'):_sNext());
  }
  if(s==='injury'){
   const j=a.injury,lib=libraryItems().map(x=>x.name);
-  let b=(setupState.healthOnly?`<div class="setup-top"><button type="button" class="setup-back" onclick="setupBack()">‹ Zurück</button></div>`:_sHead(7))+_sQ('Wo hast du die Verletzung oder Beschwerden?','Du hast bei Frage 2 oder 3 „Ja“ gesagt. Mehrere Angaben sind möglich.');
+  let b=(setupState.healthOnly?`<div class="setup-top"><button type="button" class="setup-back" onclick="setupBack()">‹ Zurück</button></div>`:_sHead())+_sQ('Wo hast du die Verletzung oder Beschwerden?','Du hast bei Frage 2 oder 3 „Ja“ gesagt. Mehrere Angaben sind möglich.');
   b+=`<div class="setup-row">${INJURY_REGIONS.map(r=>_sBtn(r.label,`setupSet('inj.region',${_sLit(r.key)})`,{on:j.regions.includes(r.key)})).join('')}</div>`;
   if(j.regions.includes('other'))b+=`<label for="setupInjOther">Welche Stelle?</label><input id="setupInjOther" maxlength="40" value="${esc(j.other)}" oninput="setupSet('inj.other',this.value)">`;
   b+=_sLabel('HAT ARZT ODER PHYSIO TRAINING ERLAUBT?')+`<div class="setup-row">${_sBtn('Ja, mit Einschränkungen',"setupSet('inj.cleared','restricted')",{on:j.cleared==='restricted'})}${_sBtn('Noch nicht abgeklärt',"setupSet('inj.cleared','unclear')",{on:j.cleared==='unclear'})}</div>`;
@@ -2554,8 +2657,9 @@ function setupScreenHTML(){
    <div class="setup-2"><div><label for="setupRehabSets">Sätze</label><input id="setupRehabSets" type="number" min="1" max="10" value="2"></div><div><label for="setupRehabReps">Wiederholungen</label><input id="setupRehabReps" maxlength="20" value="15"></div></div>
    <button type="button" onclick="setupSet('inj.addRehab')">+ Übung vom Physio hinzufügen</button></div><p class="hint">Diese Übungen stehen am Anfang jeder Einheit.</p>`;
   b+=`<div class="notice"><b>So geht es weiter:</b> Übungen, die die Stelle deutlich belasten, pausieren. Bei Übungen, die sie vielleicht belasten, fragt die App einmal nach. Einarmige oder einbeinige Übungen kannst du mit der gesunden Seite machen, wenn Arzt oder Physio zustimmen. Die verletzte Seite profitiert teilweise mit.</div>`;
-  return b+(setupState.healthOnly?_sNext('Speichern','setupSaveHealth()'):_sNext('Pläne anzeigen','setupShowPlans()'));
+  return b+(setupState.healthOnly?_sNext('Speichern','setupSaveHealth()'):_sNext('Weiter',"setupGo('body')"));
  }
+ if(s==='body')return setupBodyHTML();
  if(s==='plans')return setupPlansHTML();
  return '';
 }
@@ -2582,6 +2686,7 @@ function setupPlansHTML(){
 function renderSetup(){
  const box=el('setupScreen');if(!box)return;
  box.innerHTML=setupScreenHTML();
+ if(setupState.screen==='body')setupBodyRestore();
  if(setupState.shown!==setupState.screen){setupState.shown=setupState.screen;el('setupHeading')?.focus();box.scrollTop=0}
 }
 async function _setupStoreProfile(profile){
@@ -2618,7 +2723,106 @@ async function setupSaveProfile(){
  }
  return true;
 }
+// Paket A Task 4: Körper-Schritt der Erstanalyse. Prüfung wie im Ernährungsformular (readBody nutzt readForm),
+// Schutzgruppe über dieselbe Funktion wie Verlauf und Wiege-Tipp (energyRules.protectedView, Regel 8).
+function setupBodyProtected(value){
+ try{const a=setupState.answers,sp={...(setupProfile||{version:2,mode:'own',goal:'fitness'}),health:{...(setupProfile?.health||{}),answers:a?a.health.slice():(setupProfile?.health?.answers||[])}};
+  const cx=A360.context.build({nutrition:value,setupProfile:sp,consent:consentRecord,markers:[],sessions:[],planned:null,injuryActive:false},today());
+  return A360.energyRules.protectedView(cx)}catch(e){console.error(e);return true}
+}
+function setupBodyRead(){const f=el('setupBodyForm');if(!f)return null;return A360.nutritionUI.readBody(f,nutrition,today(),{limits:A360.body.LIMITS,isProtected:setupBodyProtected})}
+function setupBodyToggle(f){const fem=f.querySelector('[name=sex]:checked')?.value==='f';const nf=f.querySelector('#nutriFemale'),np=f.querySelector('#nutriPeriod');if(nf)nf.hidden=!fem;if(np)np.hidden=!fem}
+function setupBodyInput(){
+ const f=el('setupBodyForm');if(!f||!setupState.answers)return;setupBodyToggle(f);
+ const r=setupBodyRead();setupState.answers.body=r;setupBodyKeep();
+ const err=el('setupBodyErr');if(err)err.textContent=r&&!r.ok?r.error:'';
+ const h=el('setupWeightHint');if(h)h.textContent=r&&r.protected?'Freiwillig.':'Für Grundumsatz und Verlauf.';
+ const b=el('setupNext');if(b)b.disabled=!setupValid('body',setupState.answers);
+}
+// Eingaben merken, damit Zurück und Weiter nichts verlieren.
+function setupBodyKeep(){const f=el('setupBodyForm');if(!f||!setupState.answers)return;setupState.answers.bodyRaw=[...f.querySelectorAll('input,select')].map(e=>[e.name,e.type==='checkbox'||e.type==='radio'?e.checked:e.value,e.type==='radio'?e.value:null])}
+function setupBodyRestore(){const a=setupState.answers,f=el('setupBodyForm');if(!f)return;if(a&&a.bodyRaw)for(const [n,v,rv] of a.bodyRaw){const e=rv!==null?f.querySelector(`[name="${n}"][value="${rv}"]`):f.querySelector(`[name="${n}"]`);if(!e)continue;if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v}setupBodyInput()}
+function setupBodyHTML(){
+ const a=setupState.answers,last=[...healthMarkers].filter(x=>x&&x.date===today()).pop()||{};
+ const top=setupState.bodyOnly?`<div class="setup-top"><button type="button" class="setup-back" onclick="setupBack()">‹ Abbrechen</button></div>`:_sHead();
+ const html=top+_sQ('Körper und Maße','Damit rechnet die App Grundumsatz und Energieziel und zeigt dir den Verlauf. Alles bleibt auf diesem Handy.')+A360.nutritionUI.formHTML(nutrition,{embedded:true,marker:{weight:last.weight,waist:last.waist},weightOptional:false})+_sNext(setupState.bodyOnly?'Speichern':'Weiter',setupState.bodyOnly?'setupSaveBody()':'setupNext()');
+
+ return html;
+}
+// Speichern von Körperdaten und Messwert. Ohne gültige Einwilligung nichts (Regel 12). Bei Fehler bleibt der alte Stand.
+async function setupStoreBody(){
+ if(!consentValid(consentRecord))return false;
+ if(!el('setupBodyForm')&&!(setupState.answers&&setupState.answers.body))return true;
+ const r=el('setupBodyForm')?setupBodyRead():setupState.answers&&setupState.answers.body;if(!r||!r.ok){const e=el('setupBodyErr');if(e&&r)e.textContent=r.error;return false}
+ const v=A360.context.bridgeForSave({setupProfile,consent:consentRecord,markers:healthMarkers,sessions:db,planned:nutritionPlanned(),injuryActive:!!activeInjury(setupProfile)},nutrition,r.value,today());
+ const prior=healthMarkers;
+ if(r.marker){const old=healthMarkers.find(x=>x.date===today());healthMarkers=[...healthMarkers.filter(x=>x.date!==today()),{...(old||{date:today()}),...r.marker}];if(!await saveMarkers()){healthMarkers=prior;return false}}
+ if(!await nutritionPut(v)){if(r.marker){healthMarkers=prior;try{await saveMarkers()}catch(e){}}return false}
+ return true;
+}
+function setupOpenBody(){setupOpen('body');setupState.bodyOnly=true;renderSetup()}
+async function setupSaveBody(){if(!await setupStoreBody())return;el('setupWizard').hidden=true;renderHome();notify('Körperdaten gespeichert')}
+// Startseite: Karte „Analyse vervollständigen“ für vorhandene Profile ohne Körperdaten (keine Sperre).
+function analysisMissing(){
+ if(!setupProfile||!setupProfile.completedAt)return false;
+ if(setupProfile.analysisLaterOn===today())return false;
+ if(!nutrition||!nutrition.body)return true;
+ return !bodyProtected()&&!healthMarkers.some(x=>x&&numericValue(x.weight)!==null);
+}
+function renderAnalysisCard(){const c=el('analysisCard');if(!c)return;const show=analysisMissing();c.hidden=!show;c.innerHTML=show?'<h2>Analyse vervollständigen</h2><p class="hint">Es fehlen Körperdaten. Damit kann die App Energieziel und Verlauf berechnen.</p><div class="row"><button type="button" class="primary" onclick="setupOpenBody()">Jetzt ausfüllen</button><button type="button" onclick="analysisLater()">Später</button></div>':''}
+async function analysisLater(){if(!setupProfile||!consentValid(consentRecord))return;if(await _setupStoreProfile({...setupProfile,analysisLaterOn:today()}))renderAnalysisCard()}
+// Paket A Task 5: Wochenanalyse. Die Woche läuft von Sonntag bis Samstag, weekKey ist ihr Sonntag.
+function weekKey(iso){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()-d.getDay());return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+// Schutzgruppe für Körperwerte: dieselbe Prüfung wie bei der Karte „Analyse vervollständigen“ (Regel 8). Im Zweifel geschützt.
+function bodyProtected(){try{return A360.energyRules.protectedView(nutritionCtx())}catch(e){return true}}
+function weeklyEventToday(t){const sp=setupProfile,ev=[].concat(Array.isArray(sp?.sport?.events)?sp.sport.events:[],Array.isArray(sp?.keptEvents)?sp.keptEvents:[]);return ev.some(e=>e&&e.date===t)}
+function weeklyDue(t){
+ const sp=setupProfile;if(!sp||!sp.completedAt)return false;
+ const wk=weekKey(t);
+ if(String(sp.completedAt).slice(0,10)>=wk)return false;
+ if((Array.isArray(sp.weeklyAnalysis)?sp.weeklyAnalysis:[]).some(x=>x&&x.week===wk&&x.doneAt))return false;
+ if(new Date(t+'T12:00:00').getDay()===0&&weeklyEventToday(t))return false;
+ return sp.weeklyLaterOn!==t;
+}
+function _isoShift(t,n){const d=new Date(t+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function checksBetween(f,t){return readinessEntries.filter(e=>e.date>=f&&e.date<=t&&!(e.skipped===true&&!A360.readiness.complete(e)))}
+// Tage mit Gelb oder Rot: eine Funktion für Wochenanalyse und Hinweis „zu wenig Energie“ (Regel 8). Gezählt nach den eigenen
+// Angaben des Tages, ohne Warnzeichen-Option: Warnzeichen würden sonst jeden Tag rot machen und sind ein eigenes Zeichen.
+function ampelBadDays(f,t){const opts={warning:false,protected:false};let bad=0;for(const e of checksBetween(f,t)){try{const a=assessReadiness(e,readinessEntries.filter(x=>x.date<e.date),opts);if(a.ampel==='gelb'||a.ampel==='rot')bad++}catch(err){}}return bad}
+function weeklyReview(t){
+ const f=_isoShift(t,-6);
+ return {sessions:db.filter(s=>countsAsSession(s)&&s.date>=f&&s.date<=t).length,checks:checksBetween(f,t).length,bad:ampelBadDays(f,t)};
+}
+function renderWeeklyCard(){const c=el('weeklyCard');if(!c)return;const show=weeklyDue(today());c.hidden=!show;c.innerHTML=show?'<h2>Wochenanalyse</h2><p class="hint">Einmal pro Woche: Körperwerte und ein kurzer Rückblick.</p><div class="row"><button type="button" class="primary" onclick="weeklyOpen()">Jetzt ausfüllen</button><button type="button" onclick="weeklyLater()">Später</button></div>':''}
+function weeklyOpen(){
+ const prot=bodyProtected(),r=weeklyReview(today()),pl=(n,a,b)=>n===1?'1 '+a:n+' '+b;
+ const f=(id,label,ph,hint)=>`<div><label for="${id}">${label}</label><input id="${id}" type="text" inputmode="decimal" placeholder="${ph}">${hint?`<p class="hint">${hint}</p>`:''}</div>`;
+ el('weeklyBody').innerHTML=`<p class="hint">Letzte 7 Tage: ${pl(r.sessions,'Training','Trainings')}, ${pl(r.checks,'Check','Checks')}, ${pl(r.bad,'Tag','Tage')} mit Gelb oder Rot.</p><div class="readiness-fields">${f('weeklyWeight','Körpergewicht (kg)','z. B. 75,0',prot?'Freiwillig.':'Für Energieziel und Verlauf.')}${f('weeklyWaist','Taillenumfang (cm)','z. B. 85',prot?'Freiwillig.':'')}${f('weeklyRhr','Ruhepuls (bpm), freiwillig','z. B. 58')}${f('weeklyHrv','HRV (ms), freiwillig','z. B. 42')}</div>`;
+ el('weeklyErr').textContent='';el('weeklyDialog').showModal();
+}
+function weeklyRead(){
+ // Befund 3: HRV und Ruhepuls mit denselben Grenzen wie im Check (Regel 8), Gewicht und Taille wie bei den Messwerten.
+ const RL=A360.readiness.LIMITS,L={...A360.body.LIMITS,hrv:RL.HRV,rhr:RL.RHR},prot=bodyProtected(),out={},names={weight:'ein Körpergewicht',waist:'einen Taillenumfang',rhr:'einen Ruhepuls',hrv:'eine HRV'};
+ for(const [k,id] of [['weight','weeklyWeight'],['waist','weeklyWaist'],['rhr','weeklyRhr'],['hrv','weeklyHrv']]){
+  const raw=String(el(id).value).trim();if(raw==='')continue;const n=numericValue(raw),[a,b]=L[k];
+  if(n===null||n<a||n>b||(k==='rhr'&&!Number.isInteger(n)))return {error:'Bitte '+names[k]+' zwischen '+a+' und '+b+' eintragen.'};out[k]=n;
+ }
+ if(!prot&&out.weight===undefined)return {error:'Bitte dein Gewicht eintragen.'};
+ return {values:out};
+}
+async function weeklySave(){
+ if(!setupProfile||!consentValid(consentRecord))return;
+ const r=weeklyRead();if(r.error){el('weeklyErr').textContent=r.error;return}
+ const t=today(),prior=healthMarkers,has=Object.keys(r.values).length;
+ if(has){const old=healthMarkers.find(x=>x.date===t);healthMarkers=[...healthMarkers.filter(x=>x.date!==t),{...(old||{date:t}),...r.values}];if(!await saveMarkers()){healthMarkers=prior;return}}
+ const wk=weekKey(t),list=(Array.isArray(setupProfile.weeklyAnalysis)?setupProfile.weeklyAnalysis:[]).filter(x=>x&&x.week!==wk);
+ const next={...setupProfile,weeklyAnalysis:[...list,{week:wk,doneAt:new Date().toISOString()}].sort((a,b)=>String(a.week).localeCompare(String(b.week))).slice(-60)};
+ if(!await _setupStoreProfile(next)){if(has){healthMarkers=prior;try{await saveMarkers()}catch(e){}}return}
+ el('weeklyDialog').close();renderHome();notify('Wochenanalyse gespeichert');
+}
+async function weeklyLater(){if(!setupProfile||!consentValid(consentRecord))return;if(await _setupStoreProfile({...setupProfile,weeklyLaterOn:today()})){const d=el('weeklyDialog');if(d.open)d.close();renderWeeklyCard()}}
 async function setupShowPlans(){
+ if(!await setupStoreBody())return;
  if(!await setupSaveProfile())return;
  setupState.examples=pickExamplePlans(setupProfile);setupState.screen='plans';renderSetup();
 }
@@ -2646,7 +2850,7 @@ async function bootLoad(){
  healthMarkers=await StorageV2.get('markers')||[];
  nutrition=await StorageV2.get('nutrition')||null;
  readinessEntries=(await StorageV2.get('readiness')||[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x?.date||''));
- customExercises=sanitizeExerciseList(await StorageV2.get('customExercises')||[]);customPlans=sanitizePlanList(await StorageV2.get('customPlans')||[]);setupProfile=normalizeSetupProfile(await StorageV2.get('setupProfile')||null);
+ customExercises=sanitizeExerciseList(await StorageV2.get('customExercises')||[]);customPlans=sanitizePlanList(await StorageV2.get('customPlans')||[]);enduranceWeek=sanitizeEnduranceWeek(await StorageV2.get('enduranceWeek')||[]);renderEnduranceWeek();setupProfile=normalizeSetupProfile(await StorageV2.get('setupProfile')||null);
  const storedDeload=await StorageV2.get('deloadPlan');if(storedDeload&&typeof storedDeload==='object')deloadPlan={...deloadPlan,...storedDeload};
 }
 // N12-1: Schreibvorgänge an Gesundheitsdaten beim Start (Übernahme alter Daten, tägliche Sicherung, Planübernahme,

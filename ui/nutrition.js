@@ -89,7 +89,7 @@
 
   const KIND_DE = { kraft: 'Krafttraining', cardio: 'Ausdauer', sonstiges: 'Sonstiges' };
   const ENDURANCE_LONG_MIN = load.LONG_MIN;
-  const ENDURANCE_CARB = 'Heute viel Ausdauer: Für lange Einheiten nennt die Quelle mehr Kohlenhydrate, als dein Energieziel hergibt.';
+  const ENDURANCE_CARB = 'Bei viel Ausdauer über die Woche nennt die Quelle mehr Kohlenhydrate, als dein Energieziel hergibt.';
   const DAY_DE = { rest: 'Ruhetag', normal: 'normal (10 bis 119 Minuten)', long: 'lang (120 bis 179 Minuten)', veryLong: 'sehr lang (ab 180 Minuten)' };
   const N2_TXT = 'Iss in den Stunden vor der Einheit eine Mahlzeit mit Kohlenhydraten.';
   const N3_TXT = 'Bei langen Ausdauereinheiten helfen 30 bis 60 g Kohlenhydrate pro Stunde.';
@@ -186,6 +186,8 @@
     if (e.undoes) entry.undoes = e.undoes;
     if (e.target === 'maintain') entry.target = 'maintain';
     if (e.method) { entry.method = e.method; if (e.prevMethod) entry.prevMethod = e.prevMethod; }
+    // Paket B: Stand des Wochenplan-Modus vor dem Übernehmen (für Rückgängig), null = kein Modus gespeichert.
+    if (e.ruleId === 'DP1' && e.status === 'accepted') entry.prevDayPlan = e.prevDayPlan && typeof e.prevDayPlan === 'object' ? { ...e.prevDayPlan } : null;
     // S1i: Übergang beim Formelwechsel (für Rückgängig)
     if (e.ruleId === 'F1' || e.ruleId === 'F2') {
       if (Number.isFinite(e.offset)) entry.offset = e.offset;
@@ -207,6 +209,18 @@
     return stored + delta;
   }
 
+  // Paket B: Übernehmen von DP1 schaltet den Modus „Ziel folgt dem Wochenplan“ ein, mit Protokoll (Regel 3).
+  function acceptDayPlan(nutrition, rec, dateIso) {
+    if (!nutrition || !rec || !rec.action || rec.action.type !== 'dayPlan') return null;
+    return recordDecision({ ...nutrition, dayPlan: { on: true, since: dateIso } }, { date: dateIso, ruleId: 'DP1', text: rec.text, status: 'accepted', prevDayPlan: nutrition.dayPlan || null });
+  }
+
+  // Paket B: genau ein Zustand oben. LE1 vor DP2 vor S5 vor den übrigen (S4 steht als Sicherheitshinweis, dort gibt es kein DP2).
+  function stateRecOf(recs, hints) {
+    const by = (id) => recs.find((r) => r.id === id);
+    return by('LE1') || by('DP2') || by('S5') || (!hints.length ? recs.find((r) => !r.action) : null) || null;
+  }
+
   function undoableDecision(nutrition, dateIso) {
     const list = nutrition && Array.isArray(nutrition.decisions) ? nutrition.decisions : [];
     const e = list.find((x) => x && x.status === 'accepted');
@@ -215,6 +229,13 @@
       if (list.some((x) => x && x.status === 'undone' && x.undoes === e.id)) return null;
       const d = dayNumber(dateIso) - dayNumber(e.date);
       return d >= 0 && d <= UNDO_DAYS && nutrition.bmrMethod === e.method && offsetOf(nutrition) === (Number.isFinite(e.offset) ? e.offset : 0) ? e : null;
+    }
+    // Paket B: Ziel nach Wochenplan (DP1), bis 7 Tage zurück, solange der übernommene Modus noch gilt.
+    if (e && e.ruleId === 'DP1') {
+      if (list.some((x) => x && x.status === 'undone' && x.undoes === e.id)) return null;
+      const d = dayNumber(dateIso) - dayNumber(e.date);
+      const dp = nutrition.dayPlan;
+      return d >= 0 && d <= UNDO_DAYS && dp && dp.on === true && dp.since === e.date ? e : null;
     }
     // S1i: Schritt des Übergangs (F2), bis 7 Tage zurück, solange nichts anderes den Übergang geändert hat.
     if (e && e.ruleId === 'F2' && Number.isFinite(e.offset)) {
@@ -238,6 +259,11 @@
   function undoDecision(nutrition, dateIso) {
     const e = undoableDecision(nutrition, dateIso);
     if (!e) return null;
+    if (e.ruleId === 'DP1') {
+      const n = { ...nutrition, dismissed: { ...(nutrition.dismissed || {}), DP1: dateIso } };
+      if (e.prevDayPlan && typeof e.prevDayPlan === 'object') n.dayPlan = { ...e.prevDayPlan }; else delete n.dayPlan;
+      return recordDecision(n, { date: dateIso, ruleId: 'DP1', text: e.text, status: 'undone', undoes: e.id });
+    }
     if (e.ruleId === 'F1' || e.ruleId === 'F2') {
       const dis = { ...(nutrition.dismissed || {}), [e.ruleId]: dateIso };
       const n = withOffset({ ...nutrition, dismissed: dis }, Number.isFinite(e.prevOffset) ? e.prevOffset : 0, e.prevOffsetSince);
@@ -255,6 +281,7 @@
 
   const STATUS_DE = { accepted: 'übernommen', dismissed: 'ausgeblendet', undone: 'rückgängig gemacht' };
   function decisionLine(e) {
+    if (e.ruleId === 'DP1') return `${dateDe(e.date)} · Ziel nach Wochenplan · ${STATUS_DE[e.status] || ''}`;
     if (e.ruleId === 'F2') return `${dateDe(e.date)} · Übergang · ${STATUS_DE[e.status] || ''}`;
     if (e.ruleId === 'F1' && e.method) return `${dateDe(e.date)} · Formel ${energyRules.FORMULA_DE[e.method] || e.method} · ${STATUS_DE[e.status] || ''}`;
     const what = Number.isFinite(e.delta) && e.delta !== 0 ? `${num(Math.abs(e.delta))} kcal ${e.delta < 0 ? 'weniger' : 'mehr'} pro Tag` : 'Vorschlag';
@@ -371,15 +398,22 @@
       for (let k = hints.length - 1; k >= 0; k--) if (loss(hints[k].text)) hints.splice(k, 1);
       recs = recs.filter((r) => !loss(r.text));
     }
-    const s5 = recs.find((r) => r.id === 'S5');
+    let s5 = recs.find((r) => r.id === 'S5');
+    // Paket A LE1: Bei Warnzeichen (S4) sagt der Sicherheitstext schon „Lass das ärztlich abklären.“, in Schutzgruppen auch S5.
+    // Sonst ist LE1 der Zustand oben; S5 bleibt nur mit seinem Vorschlag (Übernehmen) als eigene Zeile.
+    let le1 = recs.find((r) => r.id === 'LE1');
+    if (le1 && (hints.some((h) => h.id === 'S4') || (prot && s5))) { recs = recs.filter((r) => r !== le1); le1 = null; }
+    if (le1 && s5 && !s5.action) { recs = recs.filter((r) => r !== s5); s5 = null; }
     if (s5 && /in der Saison/.test(s5.text)) for (let k = hints.length - 1; k >= 0; k--) if (hints[k].id === 'S7' && /^In der Saison/.test(hints[k].text)) hints.splice(k, 1);
     if (s5 || hints.some((h) => (sf.reasons || []).includes(h))) recs = recs.filter((r) => r.id !== 'SAFE');
-    const bc = ctx.energy && ctx.energy.bonusChange;
+    // Prüfer Paket B: Im Modus enthält das Ziel keinen 28-Tage-Zuschlag, also auch kein Satz und keine Zeile dazu (Regel 8 und 9).
+    const dpOnUi = !!(ctx.energy && ctx.energy.dayPlan && ctx.energy.dayPlan.on === true);
+    const bc = !dpOnUi && ctx.energy && ctx.energy.bonusChange;
     const bonusLine = bc && bc.deltaTargetKcal ? `<p class="hint nutri-hint">${esc('Dein Energieziel ist seit gestern um ' + Math.abs(bc.deltaTargetKcal) + ' kcal ' + (bc.deltaTargetKcal > 0 ? 'gestiegen, weil du in den letzten 28 Tagen mehr trainiert hast.' : 'gesunken, weil du in den letzten 28 Tagen weniger trainiert hast.'))}</p>` : '';
     const hintOne = (h) => `<p class="hint nutri-hint">${esc(h.text)}</p>` + (h.id === 'S4' ? '<button type="button" onclick="nutritionOpen()">Gesundheitsfragen</button>' : '');
     const hintHTML = bonusLine + hints.map(hintOne).join('');
     if (!ctx.energy) {
-      return `${head}<p class="hint">Für die Berechnung fehlt ein aktuelles Körpergewicht. Trage es unter Analyse › Körpergewicht ein.</p>${hintHTML}${edit}${foot}`;
+      return `${head}<p class="hint">Für die Berechnung fehlt ein aktuelles Körpergewicht. Trage es unter Analyse › Körpergewicht ein.</p>${le1 ? `<div class="nutri-state">${recHTML(le1, [], false)}</div>` : ''}${hintHTML}${edit}${foot}`;
     }
     const e = ctx.energy, m = ctx.macros;
     const target = Math.round(e.target / 10) * 10;
@@ -392,6 +426,7 @@
     // Prüfer S1o: nur Ausdauerminuten zählen (Typ Ausdauer, mit Anstrengung), nicht Kraft, Sonstiges oder ein Sportblock ohne Ausdauer.
     const enduMin = ((ctx.day && Array.isArray(ctx.day.sessions)) ? ctx.day.sessions : []).filter((x) => x.type === 'cardio' && !x.low).reduce((a, x) => a + (Number(x.minutes) || 0), 0);
     const endNote = c.capped && enduMin >= ENDURANCE_LONG_MIN && adultOpen;
+    const beforeHTML = ctx.day && ctx.day.carbDayBefore === true ? `<p class="hint nutri-hint">${esc(CARB_DAY_BEFORE)}</p>` : '';
     const endHTML = endNote ? `<p class="hint nutri-hint nutri-endurance">${esc(ENDURANCE_CARB)}</p>` : '';
     const carbCap = c.capped && !endNote ? '<p class="hint nutri-hint">Dein Energieziel lässt gerade weniger Kohlenhydrate zu als empfohlen.</p>' : '';
     const lines = [
@@ -430,22 +465,64 @@
     const r3On = extra && extra.r3 && ctx.r3Allowed !== false && Number(e.deficit) > 150 && !(dis.R3 && dayNumber(dis.R3) > limit);
     const r3HTML = r3On ? `<div class="nutri-r3">${recHTML(r3Rec(extra.r3), [])}</div>` : '';
     // S1g: Oben stehen die vier Zahlen und höchstens ein Zustand. Weitere Hinweise, Ziel und Bonus stehen unter „Warum?“.
-    const stateRec = s5 || (!hints.length ? recs.find((r) => !r.action) : null);
+    const stateRec = stateRecOf(recs, hints);
     const stateHint = stateRec ? null : hints[0] || null;
     const restHints = hints.filter((h) => h !== stateHint);
     const stateReason = stateRec ? recReason(stateRec, hints.map((h) => h.text)) : '';
-    const stateHTML = stateRec ? `<div class="nutri-state">${recHTML(stateRec, hints.map((h) => h.text), false)}</div>` : stateHint ? `<div class="nutri-state">${hintOne(stateHint)}</div>` : '';
+    const stateHTML = stateRec ? `<div class="nutri-state${stateRec.id === 'DP2' ? ' warn' : ''}">${recHTML(stateRec, hints.map((h) => h.text), false)}</div>` : stateHint ? `<div class="nutri-state">${hintOne(stateHint)}</div>` : '';
     const actionRecs = recs.filter((r) => r !== stateRec && r.action);
     const noteRecs = recs.filter((r) => r !== stateRec && !r.action);
     // S1h Punkt 6: Formelvorschlag ausgeblendet und bisherige Formel außerhalb ihres Altersbands: ein Satz ohne Zahl.
     const outBand = e.formulaOutOfBand === true && !energyRules.protectedView(ctx) && dis.F1 && dayNumber(dis.F1) > limit;
     const whyTop = (stateReason ? `<p class="hint">${esc(stateReason)}</p>` : '') + (outBand ? `<p class="hint">${esc(OUT_OF_BAND)}</p>` : '') + goalHTML(ctx, nutrition, dateIso) + bonusLine + carbCap + restHints.map(hintOne).join('');
-    const why = `<details class="nutri-why" data-fold="why"><summary>Warum?</summary>${whyTop}<ul class="nutri-src"><li>${esc(formulaLi)}</li><li>Alltag: Faktor ${esc(num(e.pal))}${e.palBonusKcal ? `, dazu ${esc(num(e.palBonusKcal))} kcal Zuschlag für regelmäßiges Training` : ''}</li><li>Bedarf: ca. ${num(Math.round(e.tdee))} kcal. ${esc(modeTxt)}${e.extraKcal ? ` Zuschlag: ${num(e.extraKcal)} kcal.` : ''}</li>${extraLi}<li>${esc(carbLi)}</li>${palLegacyLi}${evLi}${dayWhy(ctx)}${bfLi}</ul></details>${evOpen}`;
+    // Paket B: im Modus die Rechnung für heute. Alltag als Rest, damit die gezeigten Zahlen genau den Bedarf ergeben (Regel 9).
+    const dpw = e.dayPlan && e.dayPlan.on === true ? e.dayPlan : null;
+    const dpItems = dpw ? dpw.items || [] : [];
+    const dayPlanLi = dpw ? `<li>${esc(`Heute: Alltag ${num(dpw.need - dpItems.reduce((a, x) => a + x.kcal, 0))} kcal${dpItems.map((x) => `, ${energyRules.KIND_DE[x.kind] || 'Ausdauer'} ${x.minutes} Minuten ${num(x.kcal)} kcal`).join('')}.`)}</li>` : '';
+    const why = `<details class="nutri-why" data-fold="why"><summary>Warum?</summary>${whyTop}<ul class="nutri-src"><li>${esc(formulaLi)}</li>${dayPlanLi}<li>Alltag: Faktor ${esc(num(e.pal))}${e.palBonusKcal && !dpw ? `, dazu ${esc(num(e.palBonusKcal))} kcal Zuschlag für regelmäßiges Training` : ''}</li><li>${dpw ? 'Bedarf im Wochenmittel' : 'Bedarf'}: ca. ${num(Math.round(e.tdee))} kcal. ${esc(modeTxt)}${e.extraKcal ? ` Zuschlag: ${num(e.extraKcal)} kcal.` : ''}</li>${extraLi}<li>${esc(carbLi)}</li>${palLegacyLi}${evLi}${dayWhy(ctx)}${bfLi}</ul></details>${evOpen}`;
     const shown = hints.map((h) => h.text);
-    return `${head}${lines}${endHTML}${stateHTML}${actionRecs.map((r) => recHTML(r, shown)).join('')}${r3HTML}${why}${tipsHTML(ctx, noteRecs.map((r) => recHTML(r, shown)))}${decisionsHTML(nutrition, dateIso)}${edit}${foot}`;
+    return `${head}${lines}${beforeHTML}${endHTML}${stateHTML}${actionRecs.map((r) => recHTML(r, shown)).join('')}${r3HTML}${why}${tipsHTML(ctx, noteRecs.map((r) => recHTML(r, shown)))}${decisionsHTML(nutrition, dateIso)}${edit}${foot}`;
   }
 
+  const CARB_DAY_BEFORE = 'Morgen ist ein langer Trainingstag, deshalb heute etwas mehr Kohlenhydrate.';
   const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  // Paket A: gemeinsame Teile für das Ernährungsformular und den Körper-Schritt der Erstanalyse (Regel 8).
+  function bodyFieldsHTML(b, chk, val, pal) {
+    return `<label>Größe (cm)<input type="number" name="height" inputmode="numeric" value="${val(b.heightCm)}"></label>
+<label>Geburtsjahr<input type="number" name="birthYear" inputmode="numeric" value="${val(b.birthYear)}"></label>
+<label>Geburtsmonat<select name="birthMonth"><option value=""${b.birthMonth ? '' : ' selected'}>nicht angeben</option>${MONTHS.map((t, i) => `<option value="${i + 1}"${b.birthMonth === i + 1 ? ' selected' : ''}>${t}</option>`).join('')}</select></label><p class="hint">Optional, macht Schutzregeln und Formeln genauer.</p>
+<fieldset class="nutri-fs"><legend>Geschlecht</legend><label class="nutri-opt"><input type="radio" name="sex" value="f"${chk(b.sex === 'f')}> <span>Frau</span></label><label class="nutri-opt"><input type="radio" name="sex" value="m"${chk(b.sex === 'm')}> <span>Mann</span></label><p class="hint">Die Formeln unterscheiden nur diese zwei Angaben.</p></fieldset>
+<fieldset class="nutri-fs"><legend>Alltag</legend>${pal}</fieldset>
+`;
+  }
+  function femaleHTML(life, chk, val, f, tri) {
+    return `<div id="nutriFemale" class="nutri-fs"${f ? '' : ' hidden'}>
+<label class="nutri-opt"><input type="checkbox" name="pregnant"${chk(life.pregnant)}> <span>Ich bin schwanger</span></label>
+<label>Trimester<select name="trimester"><option value="">bitte wählen</option>${tri}</select></label>
+<label class="nutri-opt"><input type="checkbox" name="lactating"${chk(life.lactating)}> <span>Ich stille</span></label>
+<label>Entbunden am<input type="date" name="birthDate" value="${val(life.birthDate)}"></label>
+<label class="nutri-opt"><input type="checkbox" name="cesarean"${chk(life.cesarean)}> <span>Kaiserschnitt</span></label></div>`;
+  }
+  function redsHTML(rf, chk, f) {
+    return `<fieldset id="nutriReds" class="nutri-fs"><legend>Warnzeichen für zu wenig Energie</legend><p class="hint">Kreuze an, was auf dich zutrifft. Das ist keine Diagnose.</p>
+<label class="nutri-opt" id="nutriPeriod"${f ? '' : ' hidden'}><input type="checkbox" name="periodMissing"${chk(rf.periodMissing)}> <span>Meine Periode bleibt aus oder ist unregelmäßig geworden</span></label>
+<label class="nutri-opt"><input type="checkbox" name="oftenInjuredOrIll"${chk(rf.oftenInjuredOrIll)}> <span>Ich bin auffällig oft verletzt oder krank</span></label>
+<label class="nutri-opt"><input type="checkbox" name="alwaysExhausted"${chk(rf.alwaysExhausted)}> <span>Ich fühle mich dauerhaft erschöpft</span></label></fieldset>`;
+  }
+  // Körper-Schritt: Größe bis Alltag, Lebensphase, Warnzeichen, dazu Gewicht und Taille (Messwerte von heute).
+  function embeddedHTML(n, b, life, rf, chk, val, f, pal, tri, opts) {
+    const m = (opts && opts.marker) || {};
+    const num = (v) => (v == null ? '' : esc(String(v).replace('.', ',')));
+    const opt = opts && opts.weightOptional;
+    return `<form id="setupBodyForm" onsubmit="return false" onchange="setupBodyInput()" oninput="setupBodyInput()">
+${bodyFieldsHTML(b, chk, val, pal)}
+<label>Gewicht heute (kg)<input type="text" name="weight" inputmode="decimal" value="${num(m.weight)}"></label><p class="hint" id="setupWeightHint">${opt ? 'Freiwillig.' : 'Für Grundumsatz und Verlauf.'}</p>
+<label>Taillenumfang (cm)<input type="text" name="waist" inputmode="decimal" value="${num(m.waist)}"></label><p class="hint">Freiwillig.</p>
+${femaleHTML(life, chk, val, f, tri)}
+${redsHTML(rf, chk, f)}
+<p class="nutri-err" id="setupBodyErr" role="alert"></p></form>`;
+  }
+
   function formHTML(nutrition, opts) {
     const n = nutrition || {};
     const b = n.body || {};
@@ -460,29 +537,18 @@
     const gainGoal = !!(opts && opts.goal === 'hypertrophy');
     const LY = [['lt1', 'Unter 1 Jahr'], ['1to3', '1 bis 3 Jahre'], ['gt3', 'Mehr als 3 Jahre']];
     const ly = LY.map(([v, t]) => `<label class="nutri-opt"><input type="radio" name="liftingYears" value="${v}"${chk(n.liftingYears === v)}> <span>${esc(t)}</span></label>`).join('');
+    const emb = !!(opts && opts.embedded);
+    if (emb) return embeddedHTML(n, b, life, rf, chk, val, f, pal, tri, opts);
     return `<h2>Körperdaten für Ernährung</h2><form id="nutritionForm" onsubmit="return false" onchange="nutritionFormToggle()">
-<label>Größe (cm)<input type="number" name="height" inputmode="numeric" value="${val(b.heightCm)}"></label>
-<label>Geburtsjahr<input type="number" name="birthYear" inputmode="numeric" value="${val(b.birthYear)}"></label>
-<label>Geburtsmonat<select name="birthMonth"><option value=""${b.birthMonth ? '' : ' selected'}>nicht angeben</option>${MONTHS.map((t, i) => `<option value="${i + 1}"${b.birthMonth === i + 1 ? ' selected' : ''}>${t}</option>`).join('')}</select></label><p class="hint">Optional, macht Schutzregeln und Formeln genauer.</p>
-<fieldset class="nutri-fs"><legend>Geschlecht</legend><label class="nutri-opt"><input type="radio" name="sex" value="f"${chk(b.sex === 'f')}> <span>Frau</span></label><label class="nutri-opt"><input type="radio" name="sex" value="m"${chk(b.sex === 'm')}> <span>Mann</span></label><p class="hint">Die Formeln unterscheiden nur diese zwei Angaben.</p></fieldset>
-<fieldset class="nutri-fs"><legend>Alltag</legend>${pal}</fieldset>
-<label class="nutri-opt"><input type="checkbox" name="loss"${chk(!!wl)}> <span>Ich möchte abnehmen</span></label>
+${bodyFieldsHTML(b, chk, val, pal)}${n.dayPlan && n.dayPlan.on === true ? '<label class="nutri-opt"><input type="checkbox" name="dayPlan" checked> <span>Ziel folgt dem Wochenplan</span></label>' : ''}<label class="nutri-opt"><input type="checkbox" name="loss"${chk(!!wl)}> <span>Ich möchte abnehmen</span></label>
 <fieldset id="nutriGain" class="nutri-fs" data-goal="${gainGoal ? '1' : ''}"${gainGoal && !wl ? '' : ' hidden'}><legend>Wie lange trainierst du schon regelmäßig mit Gewichten?</legend>${ly}<p class="hint">Die App prüft damit, ob deine Zunahme zum Muskelaufbau passt.</p></fieldset>
-<div id="nutriFemale" class="nutri-fs"${f ? '' : ' hidden'}>
-<label class="nutri-opt"><input type="checkbox" name="pregnant"${chk(life.pregnant)}> <span>Ich bin schwanger</span></label>
-<label>Trimester<select name="trimester"><option value="">bitte wählen</option>${tri}</select></label>
-<label class="nutri-opt"><input type="checkbox" name="lactating"${chk(life.lactating)}> <span>Ich stille</span></label>
-<label>Entbunden am<input type="date" name="birthDate" value="${val(life.birthDate)}"></label>
-<label class="nutri-opt"><input type="checkbox" name="cesarean"${chk(life.cesarean)}> <span>Kaiserschnitt</span></label></div>
+${femaleHTML(life, chk, val, f, tri)}
 <div id="nutriLoss" class="nutri-fs"${wl ? '' : ' hidden'}>
 <label>Zielgewicht (kg)<input type="text" name="targetKg" inputmode="decimal" value="${wl && wl.targetKg != null ? esc(String(wl.targetKg).replace('.', ',')) : ''}"></label>
 <label>Bis wann?<input type="date" name="targetDate" value="${val(wl && wl.targetDate)}"></label>
 <p class="hint">Beides ist freiwillig. Die App zeigt dir, welches Tempo dafür nötig wäre.</p>
 </div>
-<fieldset id="nutriReds" class="nutri-fs"><legend>Warnzeichen für zu wenig Energie</legend><p class="hint">Kreuze an, was auf dich zutrifft. Das ist keine Diagnose.</p>
-<label class="nutri-opt" id="nutriPeriod"${f ? '' : ' hidden'}><input type="checkbox" name="periodMissing"${chk(rf.periodMissing)}> <span>Meine Periode bleibt aus oder ist unregelmäßig geworden</span></label>
-<label class="nutri-opt"><input type="checkbox" name="oftenInjuredOrIll"${chk(rf.oftenInjuredOrIll)}> <span>Ich bin auffällig oft verletzt oder krank</span></label>
-<label class="nutri-opt"><input type="checkbox" name="alwaysExhausted"${chk(rf.alwaysExhausted)}> <span>Ich fühle mich dauerhaft erschöpft</span></label></fieldset>
+${redsHTML(rf, chk, f)}
 <p class="nutri-err" id="nutriErr" role="alert"></p>
 <div class="main-two"><button type="button" onclick="nutritionClose()">Abbrechen</button><button type="button" class="primary" onclick="nutritionSave()">Speichern</button></div></form>`;
   }
@@ -551,6 +617,9 @@
       weightLoss, lifeStage, redsFlags,
       dismissed: (prev && prev.dismissed) || {},
     };
+    // Paket B: Haken abgewählt schaltet den Modus aus; ohne Haken im Formular (Körper-Schritt) bleibt dayPlan (Regel 10).
+    const dpEl = formEl.querySelector('[name="dayPlan"]');
+    if (dpEl && !dpEl.checked && prev && prev.dayPlan && prev.dayPlan.on === true) value.dayPlan = { ...prev.dayPlan, on: false, offAt: dateIso };
     // Muskelaufbau ohne Abnehmwunsch: gain anlegen oder behalten, Erfahrung aus dem Formular.
     const oldGain = (prev && prev.gain) || null;
     if (opts && opts.goal === 'hypertrophy' && !weightLoss) {
@@ -561,5 +630,32 @@
     return { ok: true, value };
   }
 
-  return { acceptAdjust, acceptMethod, syncBmrMethod, cardHTML, formHTML, readForm, syncGain, syncWeightLoss, r3Rec, recordDecision, undoableDecision, undoDecision, decisionLine, decisionsHTML, PAL, PACE_TEXT, TEXTS: { OUT_OF_BAND, N2_TXT, N3_TXT, N3B_TXT, F2_SHORT, F2_TXT, FOOT } };
+  // Paket A: Körper-Schritt lesen. Dieselbe Prüfung wie das Ernährungsformular (readForm); Abnehmen, Aufbau und
+  // Erfahrung kommen dort nicht vor und bleiben wie gespeichert (Regel 10). isProtected(value) ist die Schutzfunktion der App.
+  function readBody(formEl, prev, dateIso, opts) {
+    const r = readForm(formEl, prev, dateIso, { goal: null });
+    if (!r.ok) return r;
+    const value = r.value;
+    const p = prev && typeof prev === 'object' ? prev : {};
+    value.weightLoss = p.weightLoss || null;
+    if (p.gain) value.gain = p.gain; else delete value.gain;
+    if (p.liftingYears) value.liftingYears = p.liftingYears;
+    if (!value.redsFlags && p.redsFlags && value.weightLoss) value.redsFlags = p.redsFlags;
+    const L = (opts && opts.limits) || {};
+    const q = (n) => formEl.querySelector(`[name="${n}"]`);
+    const marker = {};
+    for (const [k, label] of [['weight', 'Körpergewicht'], ['waist', 'Taillenumfang']]) {
+      const raw = q(k) ? q(k).value.trim() : '';
+      if (raw === '') continue;
+      const x = Number(raw.replace(',', '.'));
+      const lim = L[k] || [0, Infinity];
+      if (!/^\d+([.,]\d+)?$/.test(raw) || !Number.isFinite(x) || x < lim[0] || x > lim[1]) return { ok: false, error: `Bitte ${label} mit plausibler Zahl eintragen (${lim[0]} bis ${lim[1]}).` };
+      marker[k] = x;
+    }
+    const prot = !!(opts && typeof opts.isProtected === 'function' && opts.isProtected(value));
+    if (marker.weight === undefined && !prot) return { ok: false, error: 'Bitte dein Gewicht eintragen.', protected: prot };
+    return { ok: true, value, marker: Object.keys(marker).length ? marker : null, protected: prot };
+  }
+
+  return { acceptDayPlan, stateRecOf, readBody, acceptAdjust, acceptMethod, syncBmrMethod, cardHTML, formHTML, readForm, syncGain, syncWeightLoss, r3Rec, recordDecision, undoableDecision, undoDecision, decisionLine, decisionsHTML, PAL, PACE_TEXT, TEXTS: { OUT_OF_BAND, N2_TXT, N3_TXT, N3B_TXT, F2_SHORT, F2_TXT, FOOT } };
 });

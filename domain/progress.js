@@ -137,7 +137,8 @@
   // V3: gültige Arbeitssätze einer Übung mit e1RM; Test-, Re-Test-, Reha-Übungen und Aufwärmsätze zählen nicht.
   function validE1rms(ex) {
     // P6 R6: getauschte Übungen zählen nicht im Kraftvergleich.
-    if (!ex || ex.intro || ex.retest || ex.rehab || ex.swappedFrom) return [];
+    // Paket A: leichter trainierte Übungen (Vorschlag übernommen) zählen ebenfalls nicht.
+    if (!ex || ex.intro || ex.retest || ex.rehab || ex.swappedFrom || ex.light) return [];
     const out = [];
     for (const st of ex.sets || []) {
       if (!st || st.done !== true || st.warmup || st.testSet) continue;
