@@ -6,11 +6,10 @@
 })(typeof self !== 'undefined' ? self : this, 'stats', function (need) {
   const workouts = need({ name: 'workouts', path: './workouts.js' });
   const load = need({ name: 'load', path: './load.js' });
+  const setsMod = need({ name: 'sets', path: './sets.js' });
   const DAY = 86400000;
   const at = (iso) => Date.parse(String(iso) + 'T12:00:00Z');
   const daysBetween = (a, b) => Math.round((at(b) - at(a)) / DAY);
-  // Gleiche Regel wie isWorkSet in index.html (kein Aufwärm-, kein Testsatz); hier kopiert, damit das Modul rein bleibt.
-  const isWorkSet = (st) => !(st && (st.warmup || st.testSet));
   const num = (v) => {
     const n = Number(String(v === null || v === undefined ? '' : v).trim().replace(',', '.'));
     return String(v === null || v === undefined ? '' : v).trim() !== '' && Number.isFinite(n) ? n : null;
@@ -18,7 +17,7 @@
 
   // Zählregel Z1: eine einzige Quelle in domain/workouts.js.
   const countsAsSession = workouts.countsAsSession;
-  const hasDone = (s) => (s.exercises || []).some((e) => ((e && e.sets) || []).some((x) => x && x.done === true));
+  const hasDone = workouts.hasDoneSet;
 
   function summary(sessions, todayIso, days) {
     const r = { trainings: 0, strength: 0, sets: 0, volumeKg: 0, minutes: 0, load: 0, loadMissing: 0 };
@@ -37,8 +36,7 @@
       if (s.type !== 'kraft') continue;
       // „Davon Kraft“ = Regel Z2: nur mit mindestens einem abgehakten Satz.
       if (hasDone(s)) r.strength++;
-      for (const e of (s.exercises || [])) for (const st of ((e && e.sets) || [])) {
-        if (!st || st.done !== true || !isWorkSet(st)) continue;
+      for (const e of (s.exercises || [])) for (const st of setsMod.workSets(e)) {
         r.sets++;
         const kg = num(st.kg), reps = num(st.reps);
         if (kg !== null && reps !== null && kg > 0 && reps > 0) r.volumeKg += kg * reps;

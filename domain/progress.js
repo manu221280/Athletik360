@@ -6,6 +6,7 @@
 })(typeof self !== 'undefined' ? self : this, 'progress', function (need) {
   const training = need({ name: 'training', path: './training.js' });
   const workouts = need({ name: 'workouts', path: './workouts.js' });
+  const setsMod = need({ name: 'sets', path: './sets.js' });
   const DAY_MS = 86400000;
 
   const TEXTS = {
@@ -213,6 +214,19 @@
     return null;
   }
 
+  // S2 Punkt 3: Arbeitsgewicht einer Einheit, das höchste Gewicht der abgeschlossenen Sätze ohne Aufwärm- und Testsätze.
+  // Prüferbefund G3: dieselben Arbeitssätze (domain/sets.js), nur Sätze mit 1 bis 10 Wiederholungen (Regel 6).
+  function workKg(e) {
+    let best = null;
+    for (const st of setsMod.workSets(e)) {
+      const r = Number(String(st.reps ?? '').trim().replace(',', '.'));
+      if (!(Number.isFinite(r) && r >= 1 && r <= 10)) continue;
+      const n = Number(String(st.kg ?? '').trim().replace(',', '.'));
+      if (Number.isFinite(n) && n > 0 && (best === null || n > best)) best = n;
+    }
+    return best;
+  }
+
   function strengthTrend(sessions, dateIso, opts) {
     const end = dayNumber((opts && opts.to) || dateIso);
     const start = opts && opts.from ? dayNumber(opts.from) : end - 55;
@@ -236,8 +250,9 @@
         const vals = validE1rms(e);
         if (vals.length) {
           const best = Math.max(...vals);
-          if (d <= aEnd) rec.a.push(best);
-          if (d >= bStart) rec.b.push(best);
+          const kg = workKg(e);
+          if (d <= aEnd) { rec.a.push(best); if (rec.kgA === undefined && kg !== null) rec.kgA = kg; }
+          if (d >= bStart) { rec.b.push(best); if (kg !== null) rec.kgB = kg; }
           rec.sets += vals.length;
         }
         ex.set(key, rec);
@@ -249,7 +264,7 @@
       if (rec.a.length < 2 || rec.b.length < 2) continue;
       // Dieselbe Schwelle und Rundung wie beim Re-Test (Regel 8): ganze Prozent, ab ±3 % stärker oder schwächer.
       const c = retestCompare(Math.max(...rec.b), Math.max(...rec.a));
-      exercises.push({ name: rec.name, pct: c.pct, direction: c.change, isNew: !rec.before, sets: rec.sets });
+      exercises.push({ name: rec.name, pct: c.pct, direction: c.change, isNew: !rec.before, sets: rec.sets, kgA: rec.kgA ?? null, kgB: rec.kgB ?? null });
     }
     if (!exercises.length) return null;
 
@@ -264,7 +279,7 @@
     if (suppressed && direction === 'down') direction = 'same';
 
     exercises.sort((x, y) => y.sets - x.sets);
-    exercises = exercises.slice(0, 5).map((x) => ({ name: x.name, pct: x.pct, direction: x.direction, isNew: x.isNew }));
+    exercises = exercises.slice(0, 5).map((x) => ({ name: x.name, pct: x.pct, direction: x.direction, isNew: x.isNew, kgA: x.kgA, kgB: x.kgB }));
     return { direction, suppressed, exercises };
   }
 

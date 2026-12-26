@@ -73,7 +73,8 @@
   }
 
   function hasDoneSet(s) {
-    return ((s && s.exercises) || []).some((e) => ((e && e.sets) || []).some((x) => x && x.done === true));
+    // S2 Prüferbefund W1: Aufwärmsätze machen aus einer Einheit keine Krafteinheit.
+    return ((s && s.exercises) || []).some((e) => ((e && e.sets) || []).some((x) => x && x.done === true && !x.warmup));
   }
 
   // Dauer in Minuten; Zahl oder Text („45“, „45,5“), ungültig = 0.

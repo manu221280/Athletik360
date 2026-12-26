@@ -1,8 +1,9 @@
 (function (root, name, factory) {
-  const mod = factory();
+  const need = (n) => (typeof module === 'object' && module.exports) ? require(n.path) : root.A360[n.name];
+  const mod = factory(need({ path: './sets.js', name: 'sets' }));
   if (typeof module === 'object' && module.exports) module.exports = mod;
   else { root.A360 = root.A360 || {}; root.A360[name] = mod; }
-})(typeof self !== 'undefined' ? self : this, 'muscles', function () {
+})(typeof self !== 'undefined' ? self : this, 'muscles', function (setsMod) {
   const GROUPS = [['chest', 'Brust'], ['back', 'Rücken'], ['shoulders', 'Schultern'], ['biceps', 'Bizeps'], ['triceps', 'Trizeps'], ['quads', 'Beine vorne'], ['posterior', 'Beine hinten & Gesäß']];
   const R = (re, primary, secondary) => ({ re: new RegExp(re, 'i'), primary, secondary: secondary || [] });
   const RULES = [
@@ -49,7 +50,7 @@
       n++;
       for (const e of exs) {
         if (!e) continue;
-        const work = (e.sets || []).filter((st) => st && !st.warmup && !st.testSet && st.done === true).length;
+        const work = setsMod.workSets(e).length;
         if (!work) continue;
         const c = classify(e.name);
         if (c === null) unassigned += work;

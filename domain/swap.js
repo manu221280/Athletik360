@@ -143,7 +143,10 @@
     const strict = STRICT[opts.mode] || null;
     const swapped = {
       name: clean(targetName), target: swapTarget(base, targetName, strict), done: false,
-      sets: Array.from({ length: Math.max(1, open.length) }, emptySet),
+      // Nachbesserung B: offene Aufwärmsätze werden nie zu Arbeitssätzen der neuen Übung. Die neue Übung startet
+      // ohne Gewicht, darum entfallen ihre Aufwärmsätze; Rückgängig stellt sie aus openSets wieder her.
+      sets: Array.from({ length: Math.max(1, open.filter((s) => !(s && s.warmup)).length) }, emptySet),
+      warmupMarked: true,
       swappedFrom: { name: first ? first.name : clean(ex.name), reason: REASONS.includes(reason) ? reason : 'andere', openSets: copy(open), base, rir: strict ? strict.rir : opts.nearMatch ? '2 bis 3' : '1 bis 2' },
     };
     return { kept, swapped };

@@ -10,7 +10,8 @@
   const days = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / DAY);
 
   // S1e: Kennung der Sicherung. Schema 4 seit 21.12.2026 (Paket B: enduranceWeek), Schema 3 seit 17.12.2026; ältere Sicherungen haben keine Kennung (gelten als älter).
-  const SCHEMA_VERSION = 4;
+  // Schema 5 seit 26.12.2026 (S2: Trainingsart kind je Übung, Vorlage rampTemplate, trainingSettings).
+  const SCHEMA_VERSION = 5;
   function importCheck(j) {
     const v = j && Number.isInteger(j.schemaVersion) ? j.schemaVersion : null;
     if (v !== null && v > SCHEMA_VERSION) {
