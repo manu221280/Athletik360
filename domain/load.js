@@ -111,9 +111,11 @@
   }
 
   // M5b: Median der Dauer der letzten bis zu 5 zählenden Einheiten des Plans (gerade Anzahl: Mittel der beiden mittleren Werte).
-  function usualMinutes(sessions, planId) {
-    if (planId === null || planId === undefined || planId === '') return null;
-    const list = (sessions || []).filter((s) => s && s.planId === planId && countsAsSession(s));
+  // S2D Punkt 1: dieselbe Zuordnung wie „zuletzt“ (workouts.matchesPlan). Ein Plan als Objekt oder nur die planId.
+  function usualMinutes(sessions, planOrId, plans) {
+    const plan = planOrId && typeof planOrId === 'object' ? planOrId : { id: planOrId, name: null };
+    if (plan.id === null || plan.id === undefined || plan.id === '') return null;
+    const list = (sessions || []).filter((s) => s && workouts.matchesPlan(s, plan, plans) && countsAsSession(s));
     if (!list.length) return null;
     list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.created || '').localeCompare(String(a.created || '')));
     const m = list.slice(0, 5).map(minutes).sort((a, b) => a - b);

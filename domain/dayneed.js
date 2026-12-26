@@ -68,7 +68,7 @@
     const out = [];
     for (const p of plans || []) {
       if (!p || !Array.isArray(p.days) || p.days.indexOf(wd) < 0 || p.archived === true) continue;
-      const m = Number.isFinite(p.usualMinutes) ? p.usualMinutes : load.usualMinutes(sessions, p.id);
+      const m = Number.isFinite(p.usualMinutes) ? p.usualMinutes : load.usualMinutes(sessions, p, (o && o.planPool) || plans); // S2D Prüferbefund B1
       if (!(m >= 10) || done.has('kraft')) continue;
       out.push({ kind: 'kraft', minutes: m, srpe: null, source: 'plan' });
     }

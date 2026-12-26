@@ -47,14 +47,26 @@
     return reason !== 'frei';
   }
 
+  // S2D Punkt 2: ein Zahlenleser für kg, Wiederholungen und RIR (Komma, führende Null, Leerzeichen).
+  function parseNum(v) {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+    if (v === null || v === undefined) return null;
+    const t = String(v).trim().replace(',', '.');
+    // Prüferbefund B3: nur Dezimalzahlen (kein 0x10, 1e3, Infinity).
+    if (!/^[+-]?\d*\.?\d+$/.test(t)) return null;
+    const n = Number(t);
+    return Number.isFinite(n) ? n : null;
+  }
+  // S2D Punkt 3: Übungsnamen vergleichen, getrimmt und ohne Groß und Kleinschreibung. Gespeichert bleibt der Name, wie er ist.
+  function nameKey(x) { return String(x === null || x === undefined ? '' : x).trim().toLowerCase(); }
   function e1rm(kg, reps, rir) {
     if (typeof kg !== 'number' || !Number.isFinite(kg) || kg <= 0) return null;
     // Schätzung nur aus Sätzen mit 1 bis 10 Wiederholungen (Prüfregel 6)
     if (!Number.isInteger(reps) || reps < 1 || reps > 10) return null;
     let r = 0;
     if (rir !== '' && rir !== null && rir !== undefined) {
-      r = Number(rir);
-      if (!Number.isFinite(r) || r < 0) r = 0;
+      r = parseNum(rir);
+      if (r === null || r < 0) r = 0;
     }
     return kg * (1 + (reps + r) / 30);
   }
@@ -78,5 +90,5 @@
     return { plateau: bestNew < bestOld * 1.01, best: bestNew };
   }
 
-  return { daysBetween, comebackFactor, comebackKg, e1rm, plateau, PAUSE_REASONS, pauseReasonFor, withPauseReason, pauseCautious };
+  return { daysBetween, comebackFactor, comebackKg, e1rm, plateau, PAUSE_REASONS, pauseReasonFor, withPauseReason, pauseCautious , parseNum, nameKey };
 });

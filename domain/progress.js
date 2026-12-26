@@ -23,14 +23,8 @@
     return Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY_MS);
   }
 
-  function num(v) {
-    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-    if (typeof v !== 'string') return null;
-    const t = v.trim().replace(',', '.');
-    if (t === '') return null;
-    const n = Number(t);
-    return Number.isFinite(n) ? n : null;
-  }
+  const num = setsMod.num; // S2D Punkt 2: ein Zahlenleser
+
 
   const round = (x, step) => {
     const r = Math.sign(x) * Math.round(Math.abs(x) / step) * step;
@@ -133,7 +127,7 @@
     };
   }
 
-  const normName = (x) => String(x || '').trim().toLowerCase();
+  const normName = training.nameKey; // S2D Punkt 3
 
   // V3: gültige Arbeitssätze einer Übung mit e1RM; Test-, Re-Test-, Reha-Übungen und Aufwärmsätze zählen nicht.
   function validE1rms(ex) {
@@ -219,9 +213,9 @@
   function workKg(e) {
     let best = null;
     for (const st of setsMod.workSets(e)) {
-      const r = Number(String(st.reps ?? '').trim().replace(',', '.'));
+      const r = num(st.reps) ?? NaN;
       if (!(Number.isFinite(r) && r >= 1 && r <= 10)) continue;
-      const n = Number(String(st.kg ?? '').trim().replace(',', '.'));
+      const n = num(st.kg) ?? NaN;
       if (Number.isFinite(n) && n > 0 && (best === null || n > best)) best = n;
     }
     return best;

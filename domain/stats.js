@@ -10,10 +10,7 @@
   const DAY = 86400000;
   const at = (iso) => Date.parse(String(iso) + 'T12:00:00Z');
   const daysBetween = (a, b) => Math.round((at(b) - at(a)) / DAY);
-  const num = (v) => {
-    const n = Number(String(v === null || v === undefined ? '' : v).trim().replace(',', '.'));
-    return String(v === null || v === undefined ? '' : v).trim() !== '' && Number.isFinite(n) ? n : null;
-  };
+  const num = setsMod.num; // S2D Punkt 2: ein Zahlenleser
 
   // Zählregel Z1: eine einzige Quelle in domain/workouts.js.
   const countsAsSession = workouts.countsAsSession;

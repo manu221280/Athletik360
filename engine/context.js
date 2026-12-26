@@ -95,7 +95,7 @@
     // Paket B: Ziel nach Wochenplan. Tagesbedarf statt 28-Tage-Zuschlag, Grenzen mit dem Wochenbedarf.
     // Nicht für Schutzgruppen und bei unbekanntem Alter (Regel 2): dort rechnet alles wie ohne Modus.
     const dpAllowed = !energyRules.protectedGroup(safe) && ctx.ageKnown;
-    const dpIn = { bmrKcal, pal: b.pal, kg, dateIso, todayIso: dateIso, sessions, enduranceWeek: input.enduranceWeek || [], plans: input.plans || [] };
+    const dpIn = { bmrKcal, pal: b.pal, kg, dateIso, todayIso: dateIso, sessions, enduranceWeek: input.enduranceWeek || [], plans: input.plans || [], planPool: input.planPool || input.plans || [] };
     const dn = dpAllowed ? dayneed.dayNeed(dpIn) : null;
     const wNeed = dpAllowed ? dayneed.weekNeed(dpIn) : null;
     const dpOn = dpAllowed && !!(nutrition.dayPlan && nutrition.dayPlan.on === true);
@@ -140,7 +140,7 @@
     // Paket B: geplante Ausdauer aus dem Wochenplan zählt für den Tagestyp, nur mit Anstrengung über 4 (load.isLowEffort).
     // Nicht in Schutzgruppen und bei unbekanntem Alter (dpAllowed, Regel 2): Keine gefundene Quelle nennt dort
     // Kohlenhydratmengen bei viel Ausdauer (Praxisregel protectedPlannedCarbs, Entscheidung 22.12.).
-    const planIn = { enduranceWeek: input.enduranceWeek || [], plans: input.plans || [], sessions, todayIso: dateIso };
+    const planIn = { enduranceWeek: input.enduranceWeek || [], plans: input.plans || [], planPool: input.planPool || input.plans || [], sessions, todayIso: dateIso };
     const enduMin = (items) => items.filter((x) => x.kind !== 'kraft' && x.srpe > 4).reduce((a, x) => a + x.minutes, 0);
     // Eine gemeinsame Planquelle für heute und morgen: in Schutzgruppen und bei unbekanntem Alter leer (Regel 8).
     const plannedDay = (iso) => (dpAllowed ? dayneed.plannedFor(iso, planIn) : []);

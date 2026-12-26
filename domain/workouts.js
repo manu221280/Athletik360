@@ -101,21 +101,39 @@
     return minutes(s) >= 10;
   }
 
-  function todayPick(plans, sessions, todayIso) {
+  // S2D Punkt 1: eine Zuordnung Einheit zu Plan für „zuletzt“, „Als Nächstes“, „Heute geplant“, Wochenleiste und übliche Dauer.
+  // Mit planId zählt nur die planId. Ohne planId (alte Einheiten, GymRun) zählt der Titel, wenn er dem Plannamen
+  // getrimmt und ohne Groß und Kleinschreibung gleicht. Teilwörter („Kraft C Ganzkörper“) zählen nicht; ist der Name
+  // unter den nicht archivierten Plänen mehrdeutig, wird nichts zugeordnet.
+  const titleKey = (x) => String(x === null || x === undefined ? '' : x).trim().toLowerCase();
+  function matchesPlan(s, plan, plans) {
+    if (!s || !plan) return false;
+    if (s.planId) return s.planId === plan.id;
+    const k = titleKey(s.title);
+    if (!k || k !== titleKey(plan.name)) return false;
+    if (Array.isArray(plans) && new Set(plans.filter((p) => p && p.archived !== true && titleKey(p.name) === k).map((p) => p.id)).size > 1) return false;
+    return true;
+  }
+  // Ein Plan als Objekt oder, wie bisher, nur die planId.
+  const asPlan = (p) => (p && typeof p === 'object' ? p : { id: p, name: null });
+
+  // pool: die Planliste für die Frage, ob ein Titel mehrdeutig ist (Prüferbefund B2, überall dieselbe). Ohne pool die Pläne selbst.
+  function todayPick(plans, sessions, todayIso, pool) {
     const wd = weekday(todayIso);
     if (wd === null) return null;
     for (const p of plans || []) {
       if (!p || !Array.isArray(p.days) || p.days.indexOf(wd) < 0) continue;
-      const doneToday = (sessions || []).some((s) => countsAsStrength(s) && s.date === todayIso && s.planId === p.id);
+      const doneToday = (sessions || []).some((s) => countsAsStrength(s) && s.date === todayIso && matchesPlan(s, p, pool || plans));
       if (!doneToday) return p.id;
     }
     return null;
   }
 
-  function lastDoneDays(planId, sessions, todayIso) {
+  function lastDoneDays(planOrId, sessions, todayIso, plans) {
+    const plan = asPlan(planOrId);
     let best = null;
     for (const s of sessions || []) {
-      if (countsAsStrength(s) && s.planId === planId && s.date && (best === null || s.date > best)) best = s.date;
+      if (countsAsStrength(s) && matchesPlan(s, plan, plans) && s.date && (best === null || s.date > best)) best = s.date;
     }
     if (best === null) return null;
     const d = daysBetween(best, todayIso);
@@ -133,5 +151,5 @@
   // überall wie dieselbe Einheit ohne Block (Regel 1 und 8). Ein Kriterium für Belastung, Ernährung und Statistik.
   function isAthleticBlock(s) { return !!s && s.block === 'sport' && s.type !== 'cardio'; }
 
-  return { isAthleticBlock, COLORS, DAYS, normalize, programs, activePlans, todayPick, hasDoneSet, minutes, localDateOf, countsAsStrength, countsAsSession, lastDoneDays, lastDoneText };
+  return { isAthleticBlock, COLORS, DAYS, normalize, programs, activePlans, todayPick, hasDoneSet, minutes, localDateOf, countsAsStrength, countsAsSession, lastDoneDays, lastDoneText, matchesPlan };
 });

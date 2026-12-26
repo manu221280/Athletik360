@@ -70,7 +70,7 @@
     return { pattern, multi, muscle, secondary, loaded };
   }
 
-  const num = (v) => { if (v === null || v === undefined || String(v).trim() === '') return null; const x = Number(String(v).trim().replace(',', '.')); return Number.isFinite(x) ? x : null; };
+  const num = setsMod.num; // S2D Punkt 2: ein Zahlenleser
   const fmt = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
 
   // Schritt für die Progression: Kurzhantel 2 kg, sonst 2,5 kg, je Übung änderbar (e.step).
