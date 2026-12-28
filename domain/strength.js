@@ -97,6 +97,8 @@
     if (!(kg > 0)) return null;
     const top = sets.every((s) => { const r = num(s.reps); if (r === null || r < t.hi) return false; if (t.unit === 'm') return true; const rir = num(s.rir); return rir !== null && rir >= 2; });
     if (!top) return { up: false, kg, reps: null, unit: t.unit, text: 'Nächstes Mal: ' + fmt(kg) + ' kg' };
+    // D4e: Nach einer Pause (ab 14 Tagen, Funktion returnPause in index.html) keine Steigerung, das bisherige Gewicht bestätigen.
+    if (opts && opts.hold) return { up: false, held: true, kg, reps: null, unit: t.unit, text: 'Nächstes Mal: ' + fmt(kg) + ' kg, nach der Pause noch nicht steigern' };
     const next = Math.round((kg + progStep(e.name, e)) * 100) / 100;
     return { up: true, kg: next, reps: t.lo, unit: t.unit, text: 'Nächstes Mal: ' + fmt(next) + ' kg, ' + t.lo + (t.unit === 'm' ? ' m' : ' Wdh.') };
   }

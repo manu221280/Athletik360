@@ -72,9 +72,13 @@
     return open;
   }
 
+  // S2 Prüferbefund W1: Aufwärmsätze machen aus einer Einheit keine Krafteinheit. D4 G1: dasselbe Kriterium für die Satzzahl.
+  const isDoneWorkSet = (x) => !!x && x.done === true && !x.warmup;
   function hasDoneSet(s) {
-    // S2 Prüferbefund W1: Aufwärmsätze machen aus einer Einheit keine Krafteinheit.
-    return ((s && s.exercises) || []).some((e) => ((e && e.sets) || []).some((x) => x && x.done === true && !x.warmup));
+    return ((s && s.exercises) || []).some((e) => ((e && e.sets) || []).some(isDoneWorkSet));
+  }
+  function doneSetCount(s) {
+    return ((s && s.exercises) || []).reduce((a, e) => a + ((e && e.sets) || []).filter(isDoneWorkSet).length, 0);
   }
 
   // Dauer in Minuten; Zahl oder Text („45“, „45,5“), ungültig = 0.
@@ -151,5 +155,5 @@
   // überall wie dieselbe Einheit ohne Block (Regel 1 und 8). Ein Kriterium für Belastung, Ernährung und Statistik.
   function isAthleticBlock(s) { return !!s && s.block === 'sport' && s.type !== 'cardio'; }
 
-  return { isAthleticBlock, COLORS, DAYS, normalize, programs, activePlans, todayPick, hasDoneSet, minutes, localDateOf, countsAsStrength, countsAsSession, lastDoneDays, lastDoneText, matchesPlan };
+  return { isAthleticBlock, COLORS, DAYS, normalize, programs, activePlans, todayPick, hasDoneSet, doneSetCount, minutes, localDateOf, countsAsStrength, countsAsSession, lastDoneDays, lastDoneText, matchesPlan };
 });
