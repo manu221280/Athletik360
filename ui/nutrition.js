@@ -409,7 +409,7 @@
     // Prüfer Paket B: Im Modus enthält das Ziel keinen 28-Tage-Zuschlag, also auch kein Satz und keine Zeile dazu (Regel 8 und 9).
     const dpOnUi = !!(ctx.energy && ctx.energy.dayPlan && ctx.energy.dayPlan.on === true);
     const bc = !dpOnUi && ctx.energy && ctx.energy.bonusChange;
-    const bonusLine = bc && bc.deltaTargetKcal ? `<p class="hint nutri-hint">${esc('Dein Energieziel ist seit gestern um ' + Math.abs(bc.deltaTargetKcal) + ' kcal ' + (bc.deltaTargetKcal > 0 ? 'gestiegen, weil du in den letzten 28 Tagen mehr trainiert hast.' : 'gesunken, weil du in den letzten 28 Tagen weniger trainiert hast.'))}</p>` : '';
+    const bonusLine = bc && bc.deltaTargetKcal ? `<p class="hint nutri-hint nutri-bonus">${esc('Dein Energieziel ist seit gestern um ' + Math.abs(bc.deltaTargetKcal) + ' kcal ' + (bc.deltaTargetKcal > 0 ? 'gestiegen, weil du in den letzten 28 Tagen mehr trainiert hast.' : 'gesunken, weil du in den letzten 28 Tagen weniger trainiert hast.'))}</p>` : '';
     const hintOne = (h) => `<p class="hint nutri-hint">${esc(h.text)}</p>` + (h.id === 'S4' ? '<button type="button" onclick="nutritionOpen()">Gesundheitsfragen</button>' : '');
     const hintHTML = bonusLine + hints.map(hintOne).join('');
     if (!ctx.energy) {
@@ -657,5 +657,5 @@ ${redsHTML(rf, chk, f)}
     return { ok: true, value, marker: Object.keys(marker).length ? marker : null, protected: prot };
   }
 
-  return { acceptDayPlan, stateRecOf, readBody, acceptAdjust, acceptMethod, syncBmrMethod, cardHTML, formHTML, readForm, syncGain, syncWeightLoss, r3Rec, recordDecision, undoableDecision, undoDecision, decisionLine, decisionsHTML, PAL, PACE_TEXT, TEXTS: { OUT_OF_BAND, N2_TXT, N3_TXT, N3B_TXT, F2_SHORT, F2_TXT, FOOT } };
+  return { FOOT, acceptDayPlan, stateRecOf, readBody, acceptAdjust, acceptMethod, syncBmrMethod, cardHTML, formHTML, readForm, syncGain, syncWeightLoss, r3Rec, recordDecision, undoableDecision, undoDecision, decisionLine, decisionsHTML, PAL, PACE_TEXT, TEXTS: { OUT_OF_BAND, N2_TXT, N3_TXT, N3B_TXT, F2_SHORT, F2_TXT, FOOT } };
 });
